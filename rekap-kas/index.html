@@ -1,33 +1,52 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-default-theme="teal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini Rekap Order &amp; Kas Mikro | Contoh Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="../theme-engine.js" defer></script>
   <style>
     :root {
-      --bg: #F4F6F8;
+      --bg: #FAF7F2;
       --surface: #FFFFFF;
-      --surface-alt: #EAEFF3;
-      --text: #0F172A;
-      --text-muted: #475569;
-      --border: #D8E0E8;
-      --accent: #0F5C5C;
-      --accent-hover: #0B4646;
-      --accent-soft: #E6F2F2;
-      --income: #157347;
-      --income-bg: #EAF6EF;
-      --expense: #B42318;
-      --expense-bg: #FEF3F2;
-      --warn: #9A4A00;
-      --warn-bg: #FFF7E6;
-      --focus: #0F172A;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --surface-alt: #F2ECE2;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --border: #E5DDD0;
+      --focus: #1C1917;
+      --accent: #0F6674;
+      --accent-hover: #0B4F5A;
+      --accent-soft: #ECFAFC;
+      --accent-ink: #FFFFFF;
+      --accent-text: #0F6674;
+      --accent-rgb: 15, 102, 116;
+      --income: #15803D;
+      --income-bg: #ECFDF5;
+      --income-text: #14532D;
+      --expense: #B91C1C;
+      --expense-bg: #FEF2F2;
+      --expense-text: #991B1B;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    html[data-theme-mode="dark"] {
+      --income: #4ADE80;
+      --income-bg: #142B1E;
+      --income-text: #86EFAC;
+      --expense: #F87171;
+      --expense-bg: #331919;
+      --expense-text: #FCA5A5;
+      --warn-bg: #2E2412;
+      --warn-border: #78350F;
+      --warn-text: #FCD34D;
     }
 
     *, *::before, *::after {
@@ -43,7 +62,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a[href], button, select, input, label {
+    a[href], button, select, input, label[for] {
       touch-action: manipulation;
     }
 
@@ -72,44 +91,16 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .demo-banner {
-      background-color: #0F172A;
-      color: #F8FAFC;
-      font-size: 0.8125rem;
-      padding: 8px 16px;
-    }
-
-    .demo-banner-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-
-    .demo-badge {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-right: 8px;
-    }
-
-    .banner-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 4px 10px;
-      color: #99F6E4;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .container {
@@ -119,10 +110,101 @@
       padding: 0 16px;
     }
 
+    /* Top Utility Bar */
+    .demo-banner {
+      background-color: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+      padding: 8px 0;
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .demo-note-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .demo-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .banner-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .banner-link:hover {
+      background-color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .btn-theme-pill:hover {
+      border-color: var(--accent);
+      background-color: var(--bg);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    /* App Header */
     .app-header {
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 18px 0 0;
+      padding: 20px 0 0;
     }
 
     .header-top {
@@ -130,13 +212,14 @@
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     h1 {
       margin: 0 0 4px;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
@@ -144,7 +227,7 @@
     .header-sub {
       margin: 0;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .header-tools {
@@ -169,7 +252,7 @@
       color: var(--text-muted);
       font-family: inherit;
       font-size: 0.9375rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .main-tab:hover {
@@ -179,13 +262,13 @@
 
     .main-tab[aria-selected="true"] {
       background-color: var(--bg);
-      color: var(--accent);
+      color: var(--accent-text);
       border-color: var(--border);
       box-shadow: 0 1px 0 var(--bg);
     }
 
     main {
-      padding: 20px 0 40px;
+      padding: 22px 0 44px;
     }
 
     .panel-grid {
@@ -198,13 +281,14 @@
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
     }
 
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+      margin: 0 0 14px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
       letter-spacing: -0.01em;
     }
 
@@ -219,6 +303,8 @@
 
     .summary-header h2 {
       margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.2rem;
     }
 
     .period-group {
@@ -229,14 +315,14 @@
 
     .chip-btn {
       min-height: 44px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       background-color: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .chip-btn:hover {
@@ -246,43 +332,88 @@
     .chip-btn[aria-pressed="true"] {
       background-color: var(--accent);
       border-color: var(--accent);
-      color: #FFFFFF;
+      color: var(--accent-ink);
     }
 
     .metrics-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .metric-box {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px 18px;
+    }
+
+    .metric-box-net {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      background-color: var(--accent-soft);
     }
 
     .metric-label {
       display: block;
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .metric-value {
-      font-size: 1.3rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
     .metric-income {
-      color: var(--income);
+      color: var(--income-text);
     }
 
     .metric-expense {
-      color: var(--expense);
+      color: var(--expense-text);
+    }
+
+    /* Real-data cashflow ratio bar */
+    .ratio-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .ratio-labels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ratio-track {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-fill-in {
+      background-color: var(--income);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .ratio-fill-out {
+      background-color: var(--expense);
+      height: 100%;
+      transition: width 0.25s ease;
     }
 
     .form-stack {
@@ -311,13 +442,13 @@
     .type-btn.active-income {
       background-color: var(--income-bg);
       border-color: var(--income);
-      color: var(--income);
+      color: var(--income-text);
     }
 
     .type-btn.active-expense {
       background-color: var(--expense-bg);
       border-color: var(--expense);
-      color: var(--expense);
+      color: var(--expense-text);
     }
 
     .field {
@@ -328,7 +459,7 @@
 
     .field label {
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .field input,
@@ -338,7 +469,7 @@
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: #FFFFFF;
+      background-color: var(--bg);
       color: var(--text);
       font-family: inherit;
       font-size: 0.9375rem;
@@ -359,14 +490,14 @@
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 0.9375rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       text-decoration: none;
     }
 
     .btn-primary {
       background-color: var(--accent);
-      color: #FFFFFF;
+      color: var(--accent-ink);
     }
 
     .btn-primary:hover {
@@ -385,8 +516,8 @@
 
     .btn-danger-outline {
       background-color: var(--surface);
-      border-color: #FECDCA;
-      color: var(--expense);
+      border-color: var(--expense);
+      color: var(--expense-text);
     }
 
     .btn-danger-outline:hover {
@@ -394,19 +525,19 @@
     }
 
     .btn-wa {
-      background-color: var(--income);
+      background-color: #15803D;
       color: #FFFFFF;
     }
 
     .btn-wa:hover {
-      background-color: #115C38;
+      background-color: #116630;
     }
 
     .alert-box {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: 600;
       display: none;
     }
 
@@ -416,20 +547,20 @@
 
     .alert-error {
       background-color: var(--expense-bg);
-      border: 1px solid #FECDCA;
-      color: var(--expense);
+      border: 1px solid var(--expense);
+      color: var(--expense-text);
     }
 
     .alert-warn {
       background-color: var(--warn-bg);
-      border: 1px solid #FDE68A;
-      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
     }
 
     .alert-ok {
       background-color: var(--income-bg);
-      border: 1px solid #A7F3D0;
-      color: var(--income);
+      border: 1px solid var(--income);
+      color: var(--income-text);
     }
 
     .list-toolbar {
@@ -456,7 +587,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background-color: #FFFFFF;
+      background-color: var(--bg);
     }
 
     .tx-main {
@@ -483,7 +614,7 @@
     }
 
     .tx-amount {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
       white-space: nowrap;
     }
@@ -495,7 +626,7 @@
       background-color: var(--surface-alt);
       color: var(--text-muted);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: 5px;
       margin-right: 6px;
     }
 
@@ -508,19 +639,19 @@
       color: var(--text-muted);
       font-family: inherit;
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .btn-del:hover {
       background-color: var(--expense-bg);
-      color: var(--expense);
-      border-color: #FECDCA;
+      color: var(--expense-text);
+      border-color: var(--expense);
     }
 
     .btn-del.confirming {
-      background-color: var(--expense);
+      background-color: var(--expense-bg);
       border-color: var(--expense);
-      color: #FFFFFF;
+      color: var(--expense-text);
     }
 
     .empty-state {
@@ -559,7 +690,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       background-color: var(--bg);
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -590,8 +721,8 @@
 
     .status-text {
       font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--income);
+      font-weight: 700;
+      color: var(--income-text);
       min-height: 22px;
       margin-top: 8px;
     }
@@ -636,12 +767,20 @@
 </head>
 <body>
   <div class="demo-banner">
-    <div class="demo-banner-inner">
-      <div>
-        <span class="demo-badge">CONTOH DEMO</span>
-        <span>Catatan tersimpan lokal di browser Anda. Data awal bertanda [Contoh] bisa dikosongkan kapan saja.</span>
+    <div class="container">
+      <div class="demo-banner-inner">
+        <div class="demo-note-wrap">
+          <span class="demo-badge">CONTOH DEMO</span>
+          <span>Data tersimpan lokal di browser perangkat Anda. Data berlabel [Contoh] dapat dikosongkan kapan saja.</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn-theme-pill" data-open-theme>
+            <span class="swatch-dot" data-theme-swatch-dot></span>
+            <span>Tema Warna</span>
+          </button>
+          <a class="banner-link" href="../index.html">Daftar Demo</a>
+        </div>
       </div>
-      <a class="banner-link" href="../index.html">Kembali ke Daftar Demo</a>
     </div>
   </div>
 
@@ -650,7 +789,7 @@
       <div class="header-top">
         <div>
           <h1 id="biz-title">Rekap Usaha (Contoh Demo)</h1>
-          <p class="header-sub">Catat pemasukan, pengeluaran, hitung margin produk, dan buat laporan tutup buku WA.</p>
+          <p class="header-sub">Catat pemasukan, pengeluaran, hitung margin produk, dan buat laporan tutup buku WhatsApp.</p>
         </div>
         <div class="header-tools">
           <button id="btn-seed-demo" type="button" class="btn btn-secondary">Muat Data Contoh</button>
@@ -690,9 +829,20 @@
             <span class="metric-label">Total Pengeluaran</span>
             <span id="sum-expense" class="metric-value metric-expense tabular">-Rp0</span>
           </div>
-          <div class="metric-box">
+          <div class="metric-box metric-box-net">
             <span class="metric-label">Saldo Bersih</span>
             <span id="sum-net" class="metric-value tabular">Rp0</span>
+          </div>
+        </div>
+
+        <div class="ratio-card" aria-label="Proporsi pemasukan dan pengeluaran">
+          <div class="ratio-labels">
+            <span id="ratio-in-label" class="metric-income tabular">Pemasukan 0%</span>
+            <span id="ratio-out-label" class="metric-expense tabular">Pengeluaran 0%</span>
+          </div>
+          <div class="ratio-track">
+            <div id="ratio-in-bar" class="ratio-fill-in" style="width: 50%;"></div>
+            <div id="ratio-out-bar" class="ratio-fill-out" style="width: 50%;"></div>
           </div>
         </div>
 
@@ -748,7 +898,7 @@
                 <button type="button" class="chip-btn" data-type="expense" aria-pressed="false">Keluar</button>
               </div>
               <div class="field" style="flex:1;max-width:260px;">
-                <label for="tx-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Cari transaksi</label>
+                <label for="tx-search" class="sr-only">Cari transaksi</label>
                 <input id="tx-search" type="search" placeholder="Cari catatan atau kategori...">
               </div>
             </div>
@@ -824,7 +974,7 @@
                 <strong id="hpp-margin" class="tabular">0%</strong>
               </div>
               <div class="hpp-row">
-                <span>Estimasi Laba 30 Pcs / Bulan</span>
+                <span>Simulasi Laba (jika 30 Pcs / Bulan)</span>
                 <strong id="hpp-monthly" class="tabular">Rp0</strong>
               </div>
 
@@ -865,6 +1015,8 @@
 
   <script>
     (function () {
+      'use strict';
+
       var STORAGE_KEY = 'ab_demo_rekap_kas_v1';
       var CATEGORIES = {
         income: ['Penjualan', 'DP Order', 'Pelunasan', 'Lainnya'],
@@ -1016,7 +1168,6 @@
         return 'Semua Catatan';
       }
 
-      // Form controls
       var btnTypeIncome = document.getElementById('btn-type-income');
       var btnTypeExpense = document.getElementById('btn-type-expense');
       var txForm = document.getElementById('tx-form');
@@ -1048,12 +1199,8 @@
         populateCategories();
       }
 
-      btnTypeIncome.addEventListener('click', function () {
-        setFormType('income');
-      });
-      btnTypeExpense.addEventListener('click', function () {
-        setFormType('expense');
-      });
+      btnTypeIncome.addEventListener('click', function () { setFormType('income'); });
+      btnTypeExpense.addEventListener('click', function () { setFormType('expense'); });
 
       txForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1093,10 +1240,13 @@
         renderAll();
       });
 
-      // Summary & List
       var sumIncomeEl = document.getElementById('sum-income');
       var sumExpenseEl = document.getElementById('sum-expense');
       var sumNetEl = document.getElementById('sum-net');
+      var ratioInLabelEl = document.getElementById('ratio-in-label');
+      var ratioOutLabelEl = document.getElementById('ratio-out-label');
+      var ratioInBarEl = document.getElementById('ratio-in-bar');
+      var ratioOutBarEl = document.getElementById('ratio-out-bar');
       var txListEl = document.getElementById('tx-list');
       var txEmptyEl = document.getElementById('tx-empty');
       var txEmptyTitleEl = document.getElementById('tx-empty-title');
@@ -1145,6 +1295,14 @@
         sumExpenseEl.textContent = '-' + formatRp(exp);
         sumNetEl.textContent = (net < 0 ? '-' : '') + formatRp(Math.abs(net));
         sumNetEl.className = 'metric-value tabular ' + (net >= 0 ? 'metric-income' : 'metric-expense');
+
+        var totalFlow = inc + exp;
+        var inPct = totalFlow > 0 ? Math.round((inc / totalFlow) * 100) : 0;
+        var outPct = totalFlow > 0 ? (100 - inPct) : 0;
+        ratioInLabelEl.textContent = 'Pemasukan ' + inPct + '%';
+        ratioOutLabelEl.textContent = 'Pengeluaran ' + outPct + '%';
+        ratioInBarEl.style.width = (totalFlow > 0 ? inPct : 0) + '%';
+        ratioOutBarEl.style.width = (totalFlow > 0 ? outPct : 0) + '%';
       }
 
       function renderList() {
@@ -1279,7 +1437,7 @@
           hppWarningEl.textContent = 'Harga jual masih rugi atau impas. Naikkan harga atau kurangi biaya modal.';
           hppWarningEl.classList.add('visible');
         } else if (marginPct < 15) {
-          hppWarningEl.textContent = 'Margin masih tipis (di bawah 15%). Hati-hati jika ada promo gratis ongkir atau retur.';
+          hppWarningEl.textContent = 'Margin masih tipis (di bawah 15%). Perlu berhati-hati jika ada promo gratis ongkir atau retur.';
           hppWarningEl.classList.add('visible');
         } else {
           hppWarningEl.classList.remove('visible');
