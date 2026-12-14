@@ -5,6 +5,12 @@
 
   var PRESETS = [
     {
+      id: 'biru',
+      name: 'Biru Modern',
+      light: { accent: '#0052CC', hover: '#0747A6', soft: '#E9F2FF', ink: '#FFFFFF', text: '#0052CC' },
+      dark:  { accent: '#60A5FA', hover: '#93C5FD', soft: '#172554', ink: '#141413', text: '#60A5FA' }
+    },
+    {
       id: 'terakota',
       name: 'Terakota Nusantara',
       light: { accent: '#B84323', hover: '#98351A', soft: '#FDF2EE', ink: '#FFFFFF', text: '#B84323' },
@@ -23,12 +29,6 @@
       dark:  { accent: '#E0A46D', hover: '#EBB889', soft: '#302218', ink: '#141413', text: '#E0A46D' }
     },
     {
-      id: 'indigo',
-      name: 'Indigo Modern',
-      light: { accent: '#3B4CCA', hover: '#2E3CA8', soft: '#EEF0FD', ink: '#FFFFFF', text: '#3B4CCA' },
-      dark:  { accent: '#93A0FA', hover: '#ADB7FC', soft: '#1E213C', ink: '#141413', text: '#93A0FA' }
-    },
-    {
       id: 'sambal',
       name: 'Merah Sambal',
       light: { accent: '#B91C1C', hover: '#991B1B', soft: '#FEF2F2', ink: '#FFFFFF', text: '#B91C1C' },
@@ -42,7 +42,14 @@
     }
   ];
 
-  var SURFACES = {
+  var LEGACY_INDIGO = {
+    id: 'indigo',
+    name: 'Indigo Modern',
+    light: { accent: '#3B4CCA', hover: '#2E3CA8', soft: '#EEF0FD', ink: '#FFFFFF', text: '#3B4CCA' },
+    dark:  { accent: '#93A0FA', hover: '#ADB7FC', soft: '#1E213C', ink: '#141413', text: '#93A0FA' }
+  };
+
+  var WARM_SURFACES = {
     light: {
       bg: '#FAF7F2',
       surface: '#FFFFFF',
@@ -62,6 +69,32 @@
       focus: '#F5F4F0'
     }
   };
+
+  var COOL_SURFACES = {
+    light: {
+      bg: '#F4F5F7',
+      surface: '#FFFFFF',
+      surfaceAlt: '#EBECF0',
+      text: '#091E42',
+      textMuted: '#42526E',
+      border: '#DFE1E6',
+      focus: '#091E42'
+    },
+    dark: {
+      bg: '#0F172A',
+      surface: '#172033',
+      surfaceAlt: '#23304A',
+      text: '#F8FAFC',
+      textMuted: '#CBD5E1',
+      border: '#334155',
+      focus: '#F8FAFC'
+    }
+  };
+
+  function getActiveSurfaces() {
+    var style = document.documentElement.getAttribute('data-surface-style');
+    return style === 'cool' ? COOL_SURFACES : WARM_SURFACES;
+  }
 
   function normalizeHex(val) {
     if (!val) return null;
@@ -128,10 +161,11 @@
   }
 
   function computeCustomTokens(rawHex, mode) {
-    var hex = normalizeHex(rawHex) || '#B84323';
+    var hex = normalizeHex(rawHex) || '#0052CC';
     var isDark = mode === 'dark';
-    var surfaceBg = isDark ? SURFACES.dark.surface : SURFACES.light.surface;
-    var pageBg = isDark ? SURFACES.dark.bg : SURFACES.light.bg;
+    var activeSurfaces = getActiveSurfaces();
+    var surfaceBg = isDark ? activeSurfaces.dark.surface : activeSurfaces.light.surface;
+    var pageBg = isDark ? activeSurfaces.dark.bg : activeSurfaces.light.bg;
 
     var crWhite = contrastRatio('#FFFFFF', hex);
     var crInk = contrastRatio('#141413', hex);
@@ -159,6 +193,7 @@
   };
 
   function getPreset(id) {
+    if (id === 'indigo') return LEGACY_INDIGO;
     for (var i = 0; i < PRESETS.length; i++) {
       if (PRESETS[i].id === id) return PRESETS[i];
     }
@@ -224,7 +259,8 @@
 
   function applyTokens() {
     var root = document.documentElement;
-    var surface = SURFACES[state.mode] || SURFACES.light;
+    var activeSurfaces = getActiveSurfaces();
+    var surface = activeSurfaces[state.mode] || activeSurfaces.light;
     var tokens;
 
     if (state.preset === 'custom' && state.customHex) {

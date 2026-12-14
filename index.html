@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="id" data-default-theme="terakota">
+<html lang="id" data-default-theme="biru" data-surface-style="cool">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Demo Layanan UMKM &amp; Seller Online</title>
+  <title>AB Demo UMKM | Katalog Produk, Order WhatsApp &amp; Rekap Kas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./theme-engine.js" defer></script>
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F4F5F7;
       --surface: #FFFFFF;
-      --surface-alt: #F2ECE2;
-      --text: #1C1917;
-      --text-muted: #57534E;
-      --border: #E5DDD0;
-      --focus: #1C1917;
-      --accent: #B84323;
-      --accent-hover: #98351A;
-      --accent-soft: #FDF2EE;
+      --surface-alt: #EBECF0;
+      --text: #091E42;
+      --text-muted: #42526E;
+      --border: #DFE1E6;
+      --focus: #091E42;
+      --accent: #0052CC;
+      --accent-hover: #0747A6;
+      --accent-soft: #E9F2FF;
       --accent-ink: #FFFFFF;
-      --accent-text: #B84323;
-      --accent-rgb: 184, 67, 35;
+      --accent-text: #0052CC;
+      --accent-rgb: 0, 82, 204;
+      --navy-band: #091E42;
+      --navy-footer: #172B4D;
       --income-text: #14532D;
       --income-bg: #ECFDF5;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --wa: #15803D;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
     }
 
     html[data-theme-mode="dark"] {
+      --navy-band: #0B1220;
+      --navy-footer: #090F1B;
       --income-text: #86EFAC;
       --income-bg: #142B1E;
     }
@@ -50,6 +55,7 @@
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a[href], button, summary, select, input, label[for] {
@@ -82,60 +88,74 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    /* Header */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Sticky Top Navbar (Trello Style) */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      border-bottom: 1px solid var(--border);
+      z-index: 40;
       background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(9, 30, 66, 0.06);
     }
 
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 14px;
-      padding: 12px 0;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-family: inherit;
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.025em;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
+    .desktop-nav {
+      display: none;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-link {
@@ -146,12 +166,19 @@
       border-radius: var(--radius-sm);
       color: var(--text);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
     .nav-link:hover {
       background-color: var(--surface-alt);
+      color: var(--accent-text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
     }
 
     .btn-theme-pill {
@@ -162,11 +189,12 @@
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: var(--bg);
+      background-color: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
+      align-self: center;
     }
 
     .btn-theme-pill:hover {
@@ -175,300 +203,153 @@
     }
 
     .swatch-dot {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background-color: var(--accent);
-      border: 1px solid rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(0, 0, 0, 0.22);
       flex-shrink: 0;
     }
 
-    /* Hero */
+    .nav-flush-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 0 22px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-flush-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      padding: 10px 18px 16px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .mobile-nav-drawer.open {
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Announcement Strip (Trello Pale Blue Bar) */
+    .announce-bar {
+      background-color: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text);
+    }
+
+    .announce-bar a {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 4px;
+    }
+
+    /* Hero Section */
     .hero {
-      padding: 28px 0 24px;
+      padding: 36px 0 44px;
+      background-color: var(--bg);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 32px;
       align-items: center;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-family: inherit;
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4.3vw, 3rem);
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      max-width: 19ch;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      max-width: 18ch;
     }
 
     .hero-desc {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
+      font-size: 1.05rem;
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 54ch;
+      max-width: 48ch;
+      line-height: 1.6;
     }
 
-    .hero-actions {
+    .hero-inline-form {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
-    }
-
-    /* Live Mini Phone Showcase in Hero */
-    .hero-preview-shell {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      max-width: 440px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .preview-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
+      max-width: 470px;
       margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .preview-shop-name {
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-
-    .preview-chip {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    .preview-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .preview-mini-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: var(--bg);
-    }
-
-    .preview-mini-card img {
+    .hero-input {
       width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
-      display: block;
-    }
-
-    .preview-mini-meta {
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .preview-mini-price {
-      color: var(--accent-text);
-      white-space: nowrap;
-    }
-
-    .preview-bar-bottom {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    /* Sections */
-    .section {
-      padding: 20px 0 32px;
-    }
-
-    .section-title {
-      margin: 0 0 6px;
-      font-family: inherit;
-      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-subtitle {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 64ch;
-    }
-
-    /* Asymmetric Featured + Secondary Demo Showcase */
-    .showcase-stack {
-      display: grid;
-      gap: 20px;
-    }
-
-    .featured-demo-card {
-      background-color: var(--surface);
+      min-height: 48px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .secondary-demo-card {
+      border-radius: var(--radius-sm);
       background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .demo-meta {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-      margin-bottom: 10px;
-    }
-
-    .demo-card-title {
-      margin: 0 0 8px;
-      font-family: inherit;
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .demo-card-desc {
-      margin: 0 0 14px;
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-    }
-
-    .feature-list {
-      margin: 0 0 18px;
-      padding-left: 18px;
       color: var(--text);
-      font-size: 0.9rem;
-      display: grid;
-      gap: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
 
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .hero-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
     }
 
-    .demo-visual-strip {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .strip-photos {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .strip-photos img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .strip-note {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    /* Real Ledger UI Fragment for Demo 2 */
-    .ledger-snippet {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .ledger-row {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .ledger-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background-color: var(--income-bg);
-      color: var(--income-text);
-    }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 10px 18px;
+      gap: 8px;
+      min-height: 48px;
+      padding: 11px 20px;
       border-radius: var(--radius-sm);
+      border: 1px solid transparent;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       text-decoration: none;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn-primary {
@@ -488,21 +369,473 @@
 
     .btn-secondary:hover {
       background-color: var(--surface-alt);
+      border-color: var(--accent);
     }
 
-    /* Generator Box */
+    .hero-note {
+      margin: 0 0 18px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .hero-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: var(--accent-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-secondary-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Hero Right Stage (Trello-style Phone Mockup + Crisp Geometry) */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 8px;
+    }
+
+    .geo-block-amber {
+      position: absolute;
+      left: 6%;
+      bottom: 8%;
+      width: 110px;
+      height: 110px;
+      border-radius: 18px;
+      background-color: #FFAB00;
+      transform: rotate(-10deg);
+      z-index: 0;
+    }
+
+    .geo-block-violet {
+      position: absolute;
+      right: 6%;
+      top: 12%;
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      background-color: var(--accent-soft);
+      border: 2px solid rgba(var(--accent-rgb), 0.28);
+      transform: rotate(8deg);
+      z-index: 0;
+    }
+
+    .phone-mockup {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 310px;
+      background-color: var(--surface);
+      border: 7px solid #172B4D;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(9, 30, 66, 0.22);
+    }
+
+    .mockup-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 6px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .mockup-island {
+      width: 60px;
+      height: 12px;
+      border-radius: 999px;
+      background-color: #091E42;
+    }
+
+    .mockup-app-head {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      padding: 6px 14px 14px;
+    }
+
+    .mockup-shop-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-shop-sub {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .mockup-body {
+      padding: 12px;
+      background-color: var(--bg);
+      display: grid;
+      gap: 10px;
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mockup-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .mockup-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mockup-card-meta {
+      padding: 6px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .mockup-card-price {
+      display: block;
+      color: var(--accent-text);
+      margin-top: 2px;
+    }
+
+    .mockup-cart-pill {
+      background-color: #091E42;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .mockup-wa-chip {
+      background-color: var(--wa);
+      color: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .floating-badges-col {
+      display: none;
+    }
+
+    /* Section 2: Trello-Style Interactive Tabs */
+    .tabs-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    .tabs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .tab-cards-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-left: 4px solid transparent;
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .feature-tab-btn:hover {
+      background-color: var(--surface);
+    }
+
+    .feature-tab-btn[aria-selected="true"] {
+      background-color: var(--surface);
+      border-color: var(--border);
+      border-left: 5px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(9, 30, 66, 0.08);
+    }
+
+    .feature-tab-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .feature-tab-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .tab-stage-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stage-panel[hidden] {
+      display: none;
+    }
+
+    .stage-grid-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-photo-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stage-photo-item img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-photo-label {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stage-wa-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stage-wa-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: var(--income-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .stage-ledger-box {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-ledger-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-metric {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .mini-metric span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-metric strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* Section 3: Deep Navy Highlight Band (Trello Mid-Page Contrast Block) */
+    .navy-band {
+      background-color: var(--navy-band);
+      color: #FFFFFF;
+      padding: 54px 0;
+    }
+
+    .navy-head {
+      max-width: 62ch;
+      margin-bottom: 28px;
+    }
+
+    .navy-head .section-title {
+      color: #FFFFFF;
+    }
+
+    .navy-head p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 1rem;
+    }
+
+    .custom-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .custom-feature-card {
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .custom-feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      font-weight: 800;
+    }
+
+    .custom-feature-card p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .inline-swatches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .inline-swatch-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .inline-swatch-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .inline-swatch-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .photo-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .photo-strip-3 img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Section 4: Prospect Link Generator */
+    .generator-section {
+      padding: 52px 0;
+      background-color: var(--bg);
+    }
+
     .generator-box {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 24px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .field {
@@ -531,30 +864,29 @@
     }
 
     .field-hint {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .preview-outputs {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .output-item {
       background-color: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
     .output-label {
-      font-size: 0.875rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: var(--text);
     }
 
     .output-url {
@@ -583,26 +915,116 @@
     }
 
     .form-feedback {
-      margin-top: 4px;
-      margin-bottom: 10px;
+      margin: 4px 0 10px;
       font-size: 0.875rem;
       font-weight: 600;
       color: #991B1B;
       min-height: 20px;
     }
 
-    /* Footer */
-    .site-footer {
+    /* Section 5: 2 Real Packages */
+    .packages-section {
+      padding: 52px 0;
+      background-color: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 20px 0 32px;
-      color: var(--text-muted);
-      font-size: 0.84rem;
     }
 
-    .footer-inner {
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .package-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .package-card-highlight {
+      border-color: var(--accent);
+    }
+
+    .package-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-text);
+      margin: 6px 0 4px;
+    }
+
+    .package-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .package-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+
+    /* Compact Navy Footer */
+    .site-footer {
+      background-color: var(--navy-footer);
+      color: #E2E8F0;
+      padding: 32px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      color: #CBD5E1;
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom a {
+      color: #FFFFFF;
     }
 
     @media (min-width: 720px) {
@@ -610,23 +1032,21 @@
         padding: 0 24px;
       }
 
-      .hero {
-        padding: 44px 0 32px;
+      .hero-inline-form {
+        flex-direction: row;
+        align-items: center;
       }
 
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 32px;
+      .hero-inline-form .hero-input {
+        flex: 1;
       }
 
-      .featured-demo-card {
-        grid-template-columns: 1.15fr 0.85fr;
-        padding: 28px;
+      .custom-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .secondary-demo-card {
-        grid-template-columns: 0.9fr 1.1fr;
-        padding: 28px;
+      .inline-swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .form-grid {
@@ -637,18 +1057,77 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .generator-box {
-        padding: 26px;
+      .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .footer-inner {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-bottom {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
       }
     }
 
-    @media (min-width: 1020px) {
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .nav-flush-cta {
+        display: inline-flex;
+      }
+
+      .mobile-menu-btn,
+      .mobile-nav-drawer {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 52px 0 60px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+      }
+
+      .hero-stage {
+        justify-content: flex-start;
+        padding-left: 24px;
+      }
+
+      .floating-badges-col {
+        display: grid;
+        gap: 10px;
+        margin-left: 14px;
+        z-index: 3;
+      }
+
+      .float-chip {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        box-shadow: 0 10px 24px rgba(9, 30, 66, 0.12);
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .tabs-layout {
+        grid-template-columns: 380px minmax(0, 1fr);
+        gap: 28px;
+      }
+
       .form-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
@@ -659,168 +1138,330 @@
   <header class="site-header">
     <div class="container">
       <div class="topbar">
-        <a class="brand" href="#daftar-demo">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </span>
-          <span>Demo Layanan UMKM</span>
-        </a>
-        <nav class="top-nav" aria-label="Navigasi utama">
-          <a class="nav-link" href="#daftar-demo">Daftar Demo</a>
-          <a class="nav-link" href="#generator-preview">Link Prospek</a>
+        <div class="nav-left">
+          <a class="brand" href="#top">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="var(--accent)"/>
+              <rect x="6" y="6" width="6.5" height="15" rx="2" fill="var(--accent-ink)"/>
+              <rect x="15.5" y="6" width="6.5" height="10" rx="2" fill="var(--accent-ink)"/>
+            </svg>
+            <span>AB Demo</span>
+            <span class="brand-badge">UMKM</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a class="nav-link" href="#fitur">Fitur</a>
+            <a class="nav-link" href="#kustomisasi">Kustomisasi</a>
+            <a class="nav-link" href="#generator-preview">Link Prospek</a>
+            <a class="nav-link" href="#paket">Paket</a>
+          </nav>
+        </div>
+
+        <div class="nav-right">
           <button type="button" class="btn-theme-pill" data-open-theme>
             <span class="swatch-dot" data-theme-swatch-dot></span>
-            <span>Tema: <span data-theme-active-name>Terakota Nusantara</span></span>
+            <span>Tema Warna</span>
           </button>
-        </nav>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>Menu</span>
+          </button>
+          <a class="nav-flush-cta" href="./katalog-wa/index.html">Coba Demo Katalog</a>
+        </div>
       </div>
     </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigasi seluler">
+      <a class="nav-link" href="#fitur">Fitur Utama</a>
+      <a class="nav-link" href="#kustomisasi">Tema &amp; Uji Foto</a>
+      <a class="nav-link" href="#generator-preview">Generator Link Prospek</a>
+      <a class="nav-link" href="#paket">Daftar Paket Jasa</a>
+      <a class="btn btn-primary" href="./katalog-wa/index.html">Buka Demo Katalog 9:16</a>
+    </nav>
   </header>
 
-  <main>
+  <div class="announce-bar">
+    Sekarang calon pelanggan bisa mengganti warna tema dan uji foto produknya sendiri langsung di dalam demo.
+    <a href="./katalog-wa/index.html">Coba Katalog 9:16</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section (Trello Split Hero) -->
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <h1>Katalog Produk &amp; Rekap Kas Siap Pakai di HP</h1>
+            <h1>Tampilkan produk, terima order, dan rekap kas dari mana saja.</h1>
             <p class="hero-desc">
-              Contoh aplikasi web ringan untuk usaha kuliner, toko lokal, dan seller online. Pelanggan bisa langsung memilih produk, mencoba warna tema sesuai merek sendiri, mengganti foto produk sementara, lalu mengirim format pesanan rapi ke WhatsApp.
+              Rapikan jualan UMKM dan online shop tanpa repot balas chat satu per satu. Semua halaman langsung siap dibuka di HP pelanggan dengan format pesanan otomatis ke WhatsApp.
             </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="./katalog-wa/index.html">Coba Demo Katalog 9:16</a>
-              <a class="btn btn-secondary" href="#generator-preview">Buat Link Nama Usaha</a>
-            </div>
+
+            <form id="hero-quick-form" class="hero-inline-form">
+              <label for="hero-biz-input" class="sr-only">Nama usaha Anda</label>
+              <input id="hero-biz-input" class="hero-input" type="text" placeholder="Nama usaha Anda, mis. Bakmi Pak Budi">
+              <button type="submit" class="btn btn-primary">Buat Preview Gratis</button>
+            </form>
+
+            <p class="hero-note">
+              Tanpa install aplikasi dan tanpa daftar akun. Langsung jalan di browser HP.
+            </p>
+
+            <a class="hero-secondary-link" href="./rekap-kas/index.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              <span>Lihat Demo Rekap Kas &amp; HPP</span>
+            </a>
           </div>
 
-          <div class="hero-preview-shell" aria-label="Pratinjau visual katalog produk">
-            <div class="preview-top-bar">
-              <span class="preview-shop-name">Dapur Nusantara</span>
-              <span class="preview-chip">Tampilan 9:16 HP</span>
+          <div class="hero-stage" aria-label="Pratinjau langsung katalog di layar HP">
+            <div class="geo-block-amber" aria-hidden="true"></div>
+            <div class="geo-block-violet" aria-hidden="true"></div>
+
+            <div class="phone-mockup">
+              <div class="mockup-status" aria-hidden="true">
+                <span>09:41</span>
+                <span class="mockup-island"></span>
+                <span>5G</span>
+              </div>
+              <div class="mockup-app-head">
+                <div id="hero-mockup-shop" class="mockup-shop-title">Dapur Nusantara</div>
+                <div class="mockup-shop-sub">Katalog Resmi UMKM • Buka Hari Ini</div>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-grid">
+                  <div class="mockup-card">
+                    <img src="./katalog-wa/img/kopi-robusta.jpg" alt="Kopi Robusta Temanggung" width="150" height="120" fetchpriority="high">
+                    <div class="mockup-card-meta">
+                      <span>Kopi Robusta</span>
+                      <span class="mockup-card-price tabular">Rp 48.000</span>
+                    </div>
+                  </div>
+                  <div class="mockup-card">
+                    <img src="./katalog-wa/img/sambal-roa.jpg" alt="Sambal Roa Manado" width="150" height="120" fetchpriority="high">
+                    <div class="mockup-card-meta">
+                      <span>Sambal Roa</span>
+                      <span class="mockup-card-price tabular">Rp 38.000</span>
+                    </div>
+                  </div>
+                  <div class="mockup-card">
+                    <img src="./katalog-wa/img/bumbu-rendang.jpg" alt="Bumbu Rendang Basah" width="150" height="120">
+                    <div class="mockup-card-meta">
+                      <span>Bumbu Rendang</span>
+                      <span class="mockup-card-price tabular">Rp 32.000</span>
+                    </div>
+                  </div>
+                  <div class="mockup-card">
+                    <img src="./katalog-wa/img/syal-batik.jpg" alt="Syal Batik Cap" width="150" height="120">
+                    <div class="mockup-card-meta">
+                      <span>Syal Batik Cap</span>
+                      <span class="mockup-card-price tabular">Rp 85.000</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mockup-cart-pill">
+                  <span>1 item • Rp 48.000</span>
+                  <span class="mockup-wa-chip">Pesan via WA</span>
+                </div>
+              </div>
             </div>
-            <div class="preview-photo-grid">
-              <div class="preview-mini-card">
-                <img src="./katalog-wa/img/kopi-robusta.jpg" alt="Kopi Robusta Temanggung" width="200" height="160" fetchpriority="high">
-                <div class="preview-mini-meta">
-                  <span>Kopi Robusta</span>
-                  <span class="preview-mini-price tabular">Rp 48rb</span>
-                </div>
+
+            <div class="floating-badges-col" aria-hidden="true">
+              <div class="float-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--wa)" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Order via WhatsApp</span>
               </div>
-              <div class="preview-mini-card">
-                <img src="./katalog-wa/img/sambal-roa.jpg" alt="Sambal Roa Manado" width="200" height="160" fetchpriority="high">
-                <div class="preview-mini-meta">
-                  <span>Sambal Roa</span>
-                  <span class="preview-mini-price tabular">Rp 38rb</span>
-                </div>
+              <div class="float-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span>Ganti Tema Seketika</span>
               </div>
-              <div class="preview-mini-card">
-                <img src="./katalog-wa/img/bumbu-rendang.jpg" alt="Bumbu Rendang Basah" width="200" height="160">
-                <div class="preview-mini-meta">
-                  <span>Rendang Siap</span>
-                  <span class="preview-mini-price tabular">Rp 32rb</span>
-                </div>
+              <div class="float-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-4M12 15V9M17 15v-2"/></svg>
+                <span>Rekap &amp; Hitung HPP</span>
               </div>
-              <div class="preview-mini-card">
-                <img src="./katalog-wa/img/syal-batik.jpg" alt="Syal Batik Cap" width="200" height="160">
-                <div class="preview-mini-meta">
-                  <span>Batik Cap</span>
-                  <span class="preview-mini-price tabular">Rp 85rb</span>
-                </div>
-              </div>
-            </div>
-            <div class="preview-bar-bottom">
-              <span>Pilih menu, atur varian, kirim ke WA</span>
-              <span>Otomatis</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="daftar-demo" class="section">
+    <!-- Section 2: Trello-Style Interactive Tabs Showcase -->
+    <section id="fitur" class="tabs-section">
       <div class="container">
-        <h2 class="section-title">Pilih Contoh Demo</h2>
-        <p class="section-subtitle">Seluruh data contoh dapat disesuaikan dengan nama usaha, produk, nomor WhatsApp tujuan, serta warna tema merek Anda.</p>
+        <p class="section-eyebrow">Cara Kerja Demo</p>
+        <h2 class="section-title">Satu ekosistem ringkas untuk alur jualan harian</h2>
+        <p class="section-sub">
+          Pilih setiap tab di bawah untuk melihat bagaimana katalog produk, format pesan WhatsApp, dan catatan kas saling melengkapi.
+        </p>
 
-        <div class="showcase-stack">
-          <!-- Featured Demo 1 -->
-          <article class="featured-demo-card">
-            <div>
-              <span class="demo-meta">Demo 1: Katalog Mobile 9:16</span>
-              <h3 class="demo-card-title">Katalog Produk &amp; Order Langsung ke WhatsApp</h3>
-              <p class="demo-card-desc">
-                Halaman menu atau katalog produk berfoto nyata yang nyaman dibuka dari link bio atau chat WhatsApp, lengkap dengan keranjang melayang dan detail varian.
-              </p>
-              <ul class="feature-list">
-                <li>Bingkai pratinjau 9:16 di desktop dan tampilan penuh di HP</li>
-                <li>Tombol ganti warna tema (6 palet siap pakai, warna bebas, mode terang/gelap)</li>
-                <li>Uji coba unggah foto produk dan logo sendiri sementara (hilang saat refresh)</li>
-                <li>Filter kategori, pencarian cepat, dan pratinjau format pesan WhatsApp</li>
-              </ul>
-              <div class="card-actions">
-                <a class="btn btn-primary" href="./katalog-wa/index.html">Buka Demo Katalog WA</a>
-                <button type="button" class="btn btn-secondary" data-open-theme>Coba Ganti Warna Tema</button>
+        <div class="tabs-layout">
+          <div class="tab-cards-list" role="tablist" aria-label="Fitur utama demo">
+            <button type="button" class="feature-tab-btn" role="tab" id="ftab-1" aria-selected="true" aria-controls="fpanel-1">
+              <span class="feature-tab-title">Katalog Produk 9:16</span>
+              <span class="feature-tab-desc">Tampilan menu berfoto nyata di HP lengkap dengan filter kategori, pencarian cepat, pilihan varian, dan uji coba ganti foto.</span>
+            </button>
+
+            <button type="button" class="feature-tab-btn" role="tab" id="ftab-2" aria-selected="false" aria-controls="fpanel-2">
+              <span class="feature-tab-title">Checkout Otomatis WhatsApp</span>
+              <span class="feature-tab-desc">Keranjang melayang merangkai daftar barang, varian, alamat kirim, dan total estimasi menjadi pesan rapi siap kirim ke WA penjual.</span>
+            </button>
+
+            <button type="button" class="feature-tab-btn" role="tab" id="ftab-3" aria-selected="false" aria-controls="fpanel-3">
+              <span class="feature-tab-title">Rekap Kas &amp; Hitung HPP</span>
+              <span class="feature-tab-desc">Catat pemasukan dan pengeluaran harian, cek potongan admin marketplace, lalu ekspor laporan tutup buku ke WhatsApp atau CSV.</span>
+            </button>
+          </div>
+
+          <div class="tab-stage-card">
+            <!-- Panel 1 -->
+            <div id="fpanel-1" class="stage-panel" role="tabpanel" aria-labelledby="ftab-1">
+              <div class="stage-grid-photos">
+                <div class="stage-photo-item">
+                  <img src="./katalog-wa/img/kopi-robusta.jpg" alt="Kopi Robusta Temanggung" width="240" height="192" loading="lazy">
+                  <div class="stage-photo-label"><span>Kopi Robusta</span><span class="tabular" style="color:var(--accent-text);">Rp 48.000</span></div>
+                </div>
+                <div class="stage-photo-item">
+                  <img src="./katalog-wa/img/keripik-tempe.jpg" alt="Keripik Tempe Sagu" width="240" height="192" loading="lazy">
+                  <div class="stage-photo-label"><span>Keripik Tempe</span><span class="tabular" style="color:var(--accent-text);">Rp 22.000</span></div>
+                </div>
+                <div class="stage-photo-item">
+                  <img src="./katalog-wa/img/wedang-uwuh.jpg" alt="Wedang Uwuh Rempah" width="240" height="192" loading="lazy">
+                  <div class="stage-photo-label"><span>Wedang Uwuh</span><span class="tabular" style="color:var(--accent-text);">Rp 28.000</span></div>
+                </div>
+                <div class="stage-photo-item">
+                  <img src="./katalog-wa/img/tas-anyaman.jpg" alt="Tas Anyaman Mendong" width="240" height="192" loading="lazy">
+                  <div class="stage-photo-label"><span>Tas Mendong</span><span class="tabular" style="color:var(--accent-text);">Rp 135.000</span></div>
+                </div>
               </div>
+              <a class="btn btn-primary" href="./katalog-wa/index.html">Buka Demo Katalog 9:16</a>
             </div>
 
-            <div class="demo-visual-strip">
-              <div class="strip-photos">
-                <img src="./katalog-wa/img/keripik-tempe.jpg" alt="Keripik Tempe Sagu" width="160" height="128" loading="lazy">
-                <img src="./katalog-wa/img/wedang-uwuh.jpg" alt="Wedang Uwuh Rempah" width="160" height="128" loading="lazy">
-                <img src="./katalog-wa/img/tas-anyaman.jpg" alt="Tas Anyaman Mendong" width="160" height="128" loading="lazy">
+            <!-- Panel 2 -->
+            <div id="fpanel-2" class="stage-panel" role="tabpanel" aria-labelledby="ftab-2" hidden>
+              <div class="stage-wa-box">
+                <strong style="font-size:0.9rem;">Contoh Format Pesanan yang Diterima Penjual:</strong>
+                <pre class="stage-wa-pre">Halo *Dapur Nusantara*!
+Saya ingin memesan produk dari Katalog Web:
+
+*DETAIL PESANAN:*
+1. *Kopi Robusta Temanggung* (1x) = Rp 48.000
+2. *Sambal Roa Asap Manado* (2x) = Rp 76.000
+
+*Total Estimasi:* *Rp 124.000*
+
+*DATA PEMESAN:*
+• Nama: *Budi Santoso*
+• Pengiriman: *Kurir Lokal*
+• Pembayaran: QRIS</pre>
               </div>
-              <p class="strip-note">
-                Calon pelanggan bisa mengetuk tombol <strong>Ganti Foto</strong> langsung di kartu produk untuk melihat bagaimana katalog ini tampil memakai foto dagangan mereka sendiri.
-              </p>
+              <a class="btn btn-primary" href="./katalog-wa/index.html">Coba Alur Order WA</a>
+            </div>
+
+            <!-- Panel 3 -->
+            <div id="fpanel-3" class="stage-panel" role="tabpanel" aria-labelledby="ftab-3" hidden>
+              <div class="stage-ledger-box">
+                <div class="stage-ledger-metrics">
+                  <div class="mini-metric">
+                    <span>Pemasukan</span>
+                    <strong class="tabular" style="color:var(--income-text);">+Rp245.000</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span>Pengeluaran</span>
+                    <strong class="tabular" style="color:#B91C1C;">-Rp103.000</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span>Saldo Bersih</span>
+                    <strong class="tabular" style="color:var(--accent-text);">Rp142.000</strong>
+                  </div>
+                </div>
+                <div class="stage-wa-box" style="margin-bottom:0;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.86rem;">
+                    <span>Simulasi Kalkulator HPP &amp; Admin Marketplace</span>
+                    <strong style="color:var(--accent-text);">Tersedia Lengkap</strong>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);">
+                    Data tersimpan di browser perangkat dan dapat diekspor ke file CSV atau disalin langsung menjadi laporan tutup buku WhatsApp.
+                  </div>
+                </div>
+              </div>
+              <a class="btn btn-primary" href="./rekap-kas/index.html">Buka Demo Rekap Kas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Deep Navy Customization Showcase -->
+    <section id="kustomisasi" class="navy-band">
+      <div class="container">
+        <div class="navy-head">
+          <h2 class="section-title">Biarkan calon pelanggan merasakan tampilan mereknya sendiri</h2>
+          <p>
+            Tidak perlu membayangkan dulu. Calon klien bisa langsung mengganti warna aksen sesuai identitas usaha mereka dan menguji foto produknya sendiri di tempat.
+          </p>
+        </div>
+
+        <div class="custom-cards-grid">
+          <article class="custom-feature-card">
+            <div>
+              <h3>1. Pilih Warna Merek Seketika</h3>
+              <p>Klik salah satu warna di bawah untuk melihat seluruh halaman demo langsung berubah tema, atau pilih warna bebas lewat color picker.</p>
+              <div id="inline-swatches" class="inline-swatches">
+                <button type="button" class="inline-swatch-btn" data-quick-preset="biru" aria-pressed="true">
+                  <span class="swatch-dot" style="background:#0052CC;"></span>
+                  <span>Biru Modern</span>
+                </button>
+                <button type="button" class="inline-swatch-btn" data-quick-preset="terakota" aria-pressed="false">
+                  <span class="swatch-dot" style="background:#B84323;"></span>
+                  <span>Terakota</span>
+                </button>
+                <button type="button" class="inline-swatch-btn" data-quick-preset="zamrud" aria-pressed="false">
+                  <span class="swatch-dot" style="background:#166534;"></span>
+                  <span>Zamrud</span>
+                </button>
+                <button type="button" class="inline-swatch-btn" data-quick-preset="espresso" aria-pressed="false">
+                  <span class="swatch-dot" style="background:#733D20;"></span>
+                  <span>Espresso</span>
+                </button>
+                <button type="button" class="inline-swatch-btn" data-quick-preset="sambal" aria-pressed="false">
+                  <span class="swatch-dot" style="background:#B91C1C;"></span>
+                  <span>Merah Sambal</span>
+                </button>
+                <button type="button" class="inline-swatch-btn" data-quick-preset="teal" aria-pressed="false">
+                  <span class="swatch-dot" style="background:#0F6674;"></span>
+                  <span>Teal Segar</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" data-open-theme>Buka Pemilih Warna Bebas &amp; Mode Gelap</button>
             </div>
           </article>
 
-          <!-- Secondary Demo 2 -->
-          <article class="secondary-demo-card">
-            <div class="ledger-snippet" aria-label="Cuplikan antarmuka rekap kas dan HPP">
-              <div class="ledger-row">
-                <div>
-                  <strong>Order 4 paket menu siang</strong>
-                  <div style="font-size:0.75rem;color:var(--text-muted);">Penjualan | QRIS</div>
-                </div>
-                <span class="ledger-tag tabular">+Rp145.000</span>
-              </div>
-              <div class="ledger-row">
-                <div>
-                  <strong>DP pesanan snack box</strong>
-                  <div style="font-size:0.75rem;color:var(--text-muted);">DP Order | Transfer</div>
-                </div>
-                <span class="ledger-tag tabular">+Rp100.000</span>
-              </div>
-              <div class="ledger-row">
-                <span>Simulasi Kalkulator HPP &amp; Margin</span>
-                <strong class="tabular" style="color:var(--accent-text);">Tersedia di Tab 2</strong>
+          <article class="custom-feature-card">
+            <div>
+              <h3>2. Uji Coba Foto Produk Sendiri</h3>
+              <p>Di dalam demo Katalog 9:16, ketuk tombol <strong>Ganti Foto</strong> pada produk mana saja atau ubah logo toko di menu Informasi Toko. Foto bersifat sementara dan otomatis kembali ke awal saat refresh.</p>
+              <div class="photo-strip-3">
+                <img src="./katalog-wa/img/keripik-pisang.jpg" alt="Keripik Pisang Kepok" width="160" height="128" loading="lazy">
+                <img src="./katalog-wa/img/sambal-roa.jpg" alt="Sambal Roa" width="160" height="128" loading="lazy">
+                <img src="./katalog-wa/img/syal-batik.jpg" alt="Syal Batik" width="160" height="128" loading="lazy">
               </div>
             </div>
-
             <div>
-              <span class="demo-meta">Demo 2: Pembukuan &amp; Seller Online</span>
-              <h3 class="demo-card-title">Mini Rekap Order, HPP &amp; Kas Mikro</h3>
-              <p class="demo-card-desc">
-                Pencatatan uang masuk dan keluar harian, kalkulator HPP serta biaya admin marketplace, hingga laporan tutup buku siap salin ke WhatsApp atau unduh CSV.
-              </p>
-              <ul class="feature-list">
-                <li>Ringkasan pemasukan, pengeluaran, saldo bersih, dan bar proporsi arus kas</li>
-                <li>Kalkulator HPP, potongan admin marketplace, dan peringatan margin tipis</li>
-                <li>Simpan otomatis di browser perangkat dan ekspor CSV kapan saja</li>
-              </ul>
-              <div class="card-actions">
-                <a class="btn btn-primary" href="./rekap-kas/index.html">Buka Demo Rekap Kas</a>
-              </div>
+              <a class="btn btn-primary" href="./katalog-wa/index.html">Coba Unggah Foto di Demo</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="generator-preview" class="section">
+    <!-- Section 4: Prospect Link Generator -->
+    <section id="generator-preview" class="generator-section">
       <div class="container">
+        <p class="section-eyebrow">Untuk Penawaran ke Klien</p>
         <h2 class="section-title">Generator Link Preview Prospek</h2>
-        <p class="section-subtitle">Isi nama usaha calon klien dan pilih tema warna awal untuk membuat link demo yang langsung menyesuaikan tampilan untuk mereka.</p>
+        <p class="section-sub">
+          Isi nama usaha calon klien dan pilih tema warna awal untuk membuat link demo yang langsung menampilkan identitas usaha mereka di bagian atas halaman.
+        </p>
 
         <div class="generator-box">
           <div class="form-grid">
@@ -846,10 +1487,10 @@
               <label for="input-tema">Tema Warna Awal</label>
               <select id="input-tema">
                 <option value="">Bawaan Halaman</option>
+                <option value="biru">Biru Modern</option>
                 <option value="terakota">Terakota Nusantara</option>
                 <option value="zamrud">Zamrud Organik</option>
                 <option value="espresso">Kopi Espresso</option>
-                <option value="indigo">Indigo Modern</option>
                 <option value="sambal">Merah Sambal</option>
                 <option value="teal">Teal Segar</option>
               </select>
@@ -857,7 +1498,7 @@
             </div>
           </div>
 
-          <div class="card-actions" style="margin-bottom: 12px;">
+          <div style="margin-bottom: 10px;">
             <button id="btn-reset-form" type="button" class="btn btn-secondary">Reset Isian</button>
           </div>
 
@@ -887,13 +1528,67 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 5: Real 2-Package Offerings -->
+    <section id="paket" class="packages-section">
+      <div class="container">
+        <p class="section-eyebrow">Opsi Pembuatan</p>
+        <h2 class="section-title">Paket Pembuatan Siap Pakai</h2>
+        <p class="section-sub">
+          Cocok untuk pemilik kuliner, toko lokal, jasa, maupun reseller yang ingin segera memiliki tampilan web rapi tanpa biaya bulanan server yang mahal.
+        </p>
+
+        <div class="packages-grid">
+          <article class="package-card package-card-highlight">
+            <div>
+              <h3 style="margin:0;font-size:1.2rem;font-weight:800;">Paket 1: Web Katalog &amp; Order WA</h3>
+              <div class="package-price tabular">Rp350.000 - Rp500.000</div>
+              <p class="package-meta">Estimasi jadi 1-2 hari kerja. Opsi update menu/promo bulanan mulai Rp75.000/bln.</p>
+              <ul class="package-list">
+                <li>Halaman katalog responsif 9:16 disesuaikan logo, foto, dan warna usaha Anda</li>
+                <li>Pencarian produk, filter kategori, varian harga, dan keranjang belanja</li>
+                <li>Tombol checkout otomatis menyusun format pesanan ke WhatsApp usaha</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="./katalog-wa/index.html">Lihat Demo Katalog</a>
+            </div>
+          </article>
+
+          <article class="package-card">
+            <div>
+              <h3 style="margin:0;font-size:1.2rem;font-weight:800;">Paket 2: Rekap Order, HPP &amp; Kas Mikro</h3>
+              <div class="package-price tabular">Rp500.000 - Rp850.000</div>
+              <p class="package-meta">Estimasi jadi 2-3 hari kerja. Opsi pendampingan &amp; backup mulai Rp100.000/bln.</p>
+              <ul class="package-list">
+                <li>Pencatatan pemasukan, pengeluaran, metode bayar, dan filter harian/bulanan</li>
+                <li>Kalkulator HPP, biaya admin marketplace, dan penghitung margin bersih</li>
+                <li>Laporan tutup buku otomatis ke WhatsApp serta ekspor data CSV</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-secondary" href="./rekap-kas/index.html">Lihat Demo Rekap Kas</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
-        <span>Halaman Demo Layanan Digital UMKM &amp; Seller Online</span>
-        <span>Foto contoh dari Wikimedia Commons (lisensi terbuka)</span>
+      <div class="footer-top">
+        <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">AB Demo Layanan UMKM &amp; Seller Online</div>
+        <div class="footer-links">
+          <a href="./katalog-wa/index.html">Katalog 9:16</a>
+          <a href="./rekap-kas/index.html">Rekap Kas</a>
+          <a href="#generator-preview">Link Prospek</a>
+          <button type="button" data-open-theme>Ganti Warna Tema</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Halaman demo statis cepat di HP tanpa perlu install aplikasi.</span>
+        <span>Foto produk contoh bersumber dari <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (lisensi terbuka).</span>
       </div>
     </div>
   </footer>
@@ -901,6 +1596,76 @@
   <script>
     (function () {
       'use strict';
+
+      // Mobile navigation drawer
+      var menuToggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      menuToggleBtn.addEventListener('click', function () {
+        var open = mobileDrawer.classList.toggle('open');
+        menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      mobileDrawer.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          mobileDrawer.classList.remove('open');
+          menuToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Interactive 3-tab showcase (Trello style)
+      var featureTabs = [
+        document.getElementById('ftab-1'),
+        document.getElementById('ftab-2'),
+        document.getElementById('ftab-3')
+      ];
+      var featurePanels = [
+        document.getElementById('fpanel-1'),
+        document.getElementById('fpanel-2'),
+        document.getElementById('fpanel-3')
+      ];
+
+      featureTabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          featureTabs.forEach(function (t, i) {
+            var active = i === idx;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            featurePanels[i].hidden = !active;
+          });
+        });
+      });
+
+      // Quick inline swatch buttons synced with ABTheme
+      var quickSwatches = document.querySelectorAll('[data-quick-preset]');
+      function syncQuickSwatches(activePreset) {
+        quickSwatches.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-quick-preset') === activePreset ? 'true' : 'false');
+        });
+      }
+
+      quickSwatches.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var presetId = btn.getAttribute('data-quick-preset');
+          if (window.ABTheme && typeof window.ABTheme.applyPreset === 'function') {
+            window.ABTheme.applyPreset(presetId);
+          }
+        });
+      });
+
+      document.addEventListener('abthemechange', function (e) {
+        if (e && e.detail) {
+          syncQuickSwatches(e.detail.preset);
+        }
+      });
+
+      if (window.ABTheme && typeof window.ABTheme.getState === 'function') {
+        syncQuickSwatches(window.ABTheme.getState().preset);
+      }
+
+      // Hero quick form + Live smartphone mockup + Generator sync
+      var heroForm = document.getElementById('hero-quick-form');
+      var heroBizInput = document.getElementById('hero-biz-input');
+      var heroMockupShop = document.getElementById('hero-mockup-shop');
 
       var inputNama = document.getElementById('input-nama');
       var inputKota = document.getElementById('input-kota');
@@ -927,12 +1692,19 @@
         return digits;
       }
 
+      function syncMockupName(val) {
+        var clean = String(val || '').trim();
+        heroMockupShop.textContent = clean || 'Dapur Nusantara';
+      }
+
       function buildLinks() {
         var nama = inputNama.value.trim();
         var kota = inputKota.value.trim();
         var rawWa = inputWa.value.trim();
         var tema = inputTema.value.trim();
         var wa = normalizeWa(rawWa);
+
+        syncMockupName(nama);
 
         if (rawWa && (wa.length < 10 || wa.length > 15)) {
           feedback.textContent = 'Format nomor WA sebaiknya 10 sampai 15 digit angka, contoh: 6281234567890.';
@@ -964,6 +1736,30 @@
         openKatalog.setAttribute('href', relKatalog);
         openRekap.setAttribute('href', relRekap);
       }
+
+      heroBizInput.addEventListener('input', function () {
+        inputNama.value = heroBizInput.value;
+        buildLinks();
+      });
+
+      inputNama.addEventListener('input', function () {
+        heroBizInput.value = inputNama.value;
+        buildLinks();
+      });
+
+      heroForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nama = heroBizInput.value.trim();
+        var q = new URLSearchParams();
+        if (nama) q.set('nama', nama);
+        if (window.ABTheme && typeof window.ABTheme.getState === 'function') {
+          var st = window.ABTheme.getState();
+          if (st.preset && st.preset !== 'custom') q.set('tema', st.preset);
+          else if (st.customHex) q.set('tema', st.customHex.replace('#', ''));
+        }
+        var qs = q.toString();
+        window.location.href = './katalog-wa/index.html' + (qs ? '?' + qs : '');
+      });
 
       function copyText(text, statusEl) {
         function showDone() {
@@ -1002,12 +1798,12 @@
         document.body.removeChild(area);
       }
 
-      inputNama.addEventListener('input', buildLinks);
       inputKota.addEventListener('input', buildLinks);
       inputWa.addEventListener('input', buildLinks);
       inputTema.addEventListener('change', buildLinks);
 
       btnReset.addEventListener('click', function () {
+        heroBizInput.value = '';
         inputNama.value = '';
         inputKota.value = '';
         inputWa.value = '';
