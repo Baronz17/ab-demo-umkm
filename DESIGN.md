@@ -7,7 +7,7 @@ Dokumen ini menjadi pegangan arah desain untuk seluruh halaman demo di `demo.ab-
 ## 1. Arah Visual & Referensi
 
 - **Sintesis Referensi:**
-  - **Claude Editorial Warmth** (`awesome-design-md/claude`): kanvas krem hangat (`#FAF7F2`), tipografi display serif yang berkarakter (`Fraunces`), dan aksen terakota yang ramah serta membumi untuk produk lokal.
+  - **Claude Editorial Warmth** (`awesome-design-md/claude`): kanvas krem hangat (`#FAF7F2`), judul yang tegas dan bersih, serta aksen terakota yang ramah dan membumi untuk produk lokal.
   - **Airbnb Marketplace Clarity** (`awesome-design-md/airbnb`): katalog produk berbasis foto nyata yang menggugah, jarak antar elemen yang lega, dan kartu berbingkai halus agar produk menjadi pusat perhatian.
   - **Mercury Fintech Ledger** (`awesome-design-md/mercury`): kejelasan angka tabular (`tabular-nums`), hierarki nominal yang tenang, dan pemisahan permukaan kartu pada aplikasi Rekap Kas.
   - **Dapur Nusantara 9:16 Mobile Catalog**: alur belanja mobile-first 9:16, banner promo geser, filter kategori horizontal, grid 2 kolom, bottom sheet detail produk, bar keranjang melayang, dan pratinjau pesan WhatsApp otomatis.
@@ -63,8 +63,7 @@ Untuk warna bebas (`<input type="color">`), `theme-engine.js` menghitung luminan
 
 ## 4. Tipografi & Alasan Keputusan Utama (R-31)
 
-- **Display (`Fraunces`, Google Fonts):** serif lembut berkarakter kerajinan/kuliner Indonesia yang memberi kepribadian khas dibanding sans-serif generik.
-- **UI & Body (`Plus Jakarta Sans`, Google Fonts):** sangat terbaca di layar HP untuk Bahasa Indonesia dan mendukung angka sejajar (`tabular-nums`) pada harga serta nominal kas.
+- **Tipografi Tunggal (`Plus Jakarta Sans`, Tokotype Studio, Google Fonts):** dipakai seragam di seluruh halaman (judul, subjudul, kartu produk, modal, hingga angka `tabular-nums`) dengan bobot `700/800` dan tracking rapat `-0.02em` pada judul agar tampilan selaras dan sangat terbaca di layar HP.
 - **Keputusan Warna & Aksen:** menggunakan satu aksen aktif pada tombol primer, tab terpilih, dan harga utama; warna hijau WhatsApp hanya dipakai pada tombol kirim WhatsApp agar jalur konversi langsung terlihat.
 - **Keputusan Layout & Kartu:** ukuran dan peran kartu dibedakan (kartu Demo 1 lebar penuh dengan pratinjau katalog foto, Demo 2 menampilkan cuplikan antarmuka arus kas) agar hierarki konten jelas tanpa pola grid seragam.
 - **Keputusan Motif Identitas:** pola titik tenun/batik halus hanya muncul di kartu promo berlatar aksen pada katalog sebagai penguat identitas Nusantara, bukan di seluruh latar halaman.
