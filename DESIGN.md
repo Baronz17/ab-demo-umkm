@@ -25,16 +25,16 @@ Dokumen ini menjadi pegangan arah desain untuk seluruh halaman demo di `demo.ab-
 2. **Demo 1: Katalog Produk & Order WA (`katalog-wa/index.html`)**
    > Reading this as: 9:16 mobile-first UMKM catalog and WhatsApp order app for end buyers and business prospects, in a warm photography-led marketplace style, dial `ENERGY 2 / RHYTHM 2 / MOTION 2`.
 3. **Demo 2: Mini Rekap Order & Kas Mikro (`rekap-kas/index.html`)**
-   > Reading this as: crisp daily cashflow ledger, HPP calculator, and WhatsApp closing report tool for micro-merchants, in a calm fintech-ledger style, dial `ENERGY 1 / RHYTHM 2 / MOTION 1`.
+   > Reading this as: crisp micro-business cashbook, HPP margin simulator, and WhatsApp closing report web app aligned with the AB Demo Trello-inspired product suite (cool canvas, deep-navy balance hero card, Biru Modern default accent), dial `ENERGY 2 / RHYTHM 2 / MOTION 1`.
 
 ---
 
 ## 3. Token Warna & Verifikasi Kontras WCAG AA (>= 4.5:1)
 
-### Permukaan Netral (`warm` untuk Demo App, `cool` untuk Hub Home)
-- **Mode Terang `warm` (`katalog-wa`, `rekap-kas`):**
+### Permukaan Netral (`warm` untuk Katalog Kuliner, `cool` untuk Hub Home & Rekap Kas)
+- **Mode Terang `warm` (`katalog-wa`):**
   - `--bg`: `#FAF7F2` | `--surface`: `#FFFFFF` | `--surface-alt`: `#F2ECE2` | `--text`: `#1C1917` (16.37:1) | `--text-muted`: `#57534E` (7.14:1) | `--border`: `#E5DDD0`
-- **Mode Terang `cool` (`index.html` / `data-surface-style="cool"`):**
+- **Mode Terang `cool` (`index.html`, `rekap-kas` / `data-surface-style="cool"`):**
   - `--bg`: `#F4F5F7` | `--surface`: `#FFFFFF` | `--surface-alt`: `#EBECF0` | `--text`: `#091E42` (15.09:1) | `--text-muted`: `#42526E` (7.23:1) | `--border`: `#DFE1E6`
 - **Mode Gelap `warm` & `cool`:**
   - `warm`: `--bg`: `#161514`, `--surface`: `#22201E`, `--surface-alt`: `#2D2A27`, `--text`: `#F5F4F0`, `--text-muted`: `#B8B2A9`, `--border`: `#3B3733`

@@ -1,28 +1,31 @@
 <!DOCTYPE html>
-<html lang="id" data-default-theme="teal">
+<html lang="id" data-default-theme="biru" data-surface-style="cool">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Rekap Order &amp; Kas Mikro | Contoh Demo</title>
+  <title>Mini Rekap Order &amp; Kas Mikro | AB Demo UMKM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="../theme-engine.js" defer></script>
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F4F5F7;
       --surface: #FFFFFF;
-      --surface-alt: #F2ECE2;
-      --text: #1C1917;
-      --text-muted: #57534E;
-      --border: #E5DDD0;
-      --focus: #1C1917;
-      --accent: #0F6674;
-      --accent-hover: #0B4F5A;
-      --accent-soft: #ECFAFC;
+      --surface-alt: #EBECF0;
+      --text: #091E42;
+      --text-muted: #42526E;
+      --border: #DFE1E6;
+      --focus: #091E42;
+      --accent: #0052CC;
+      --accent-hover: #0747A6;
+      --accent-soft: #E9F2FF;
       --accent-ink: #FFFFFF;
-      --accent-text: #0F6674;
-      --accent-rgb: 15, 102, 116;
+      --accent-text: #0052CC;
+      --accent-rgb: 0, 82, 204;
+      --navy-band: #091E42;
+      --navy-card: #172B4D;
+      --navy-footer: #172B4D;
       --income: #15803D;
       --income-bg: #ECFDF5;
       --income-text: #14532D;
@@ -32,12 +35,19 @@
       --warn-bg: #FFFBEB;
       --warn-border: #FDE68A;
       --warn-text: #92400E;
-      --radius-sm: 10px;
-      --radius-md: 14px;
+      --wa: #15803D;
+      --wa-hover: #116630;
+      --wa-soft: #ECFDF5;
+      --wa-text: #14532D;
+      --radius-sm: 8px;
+      --radius-md: 12px;
       --radius-lg: 18px;
     }
 
     html[data-theme-mode="dark"] {
+      --navy-band: #0B1220;
+      --navy-card: #152036;
+      --navy-footer: #090F1B;
       --income: #4ADE80;
       --income-bg: #142B1E;
       --income-text: #86EFAC;
@@ -47,10 +57,16 @@
       --warn-bg: #2E2412;
       --warn-border: #78350F;
       --warn-text: #FCD34D;
+      --wa-soft: #142B1E;
+      --wa-text: #86EFAC;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -60,9 +76,10 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    a[href], button, select, input, label[for] {
+    a[href], button, summary, select, input, label[for] {
       touch-action: manipulation;
     }
 
@@ -84,6 +101,7 @@
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
 
@@ -105,70 +123,85 @@
 
     .container {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 18px;
     }
 
-    /* Top Utility Bar */
-    .demo-banner {
-      background-color: var(--surface-alt);
+    /* Sticky Top Navbar (Aligned with Home) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
       border-bottom: 1px solid var(--border);
-      font-size: 0.8125rem;
-      padding: 8px 0;
+      box-shadow: 0 2px 8px rgba(9, 30, 66, 0.06);
     }
 
-    .demo-banner-inner {
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 14px;
+      gap: 12px;
+      min-height: 60px;
     }
 
-    .demo-note-wrap {
+    .nav-left {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
+      gap: 20px;
+      min-width: 0;
     }
 
-    .demo-badge {
-      display: inline-block;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .banner-link {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 4px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
+      gap: 9px;
       color: var(--text);
-      font-weight: 700;
       text-decoration: none;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
     }
 
-    .banner-link:hover {
-      background-color: var(--bg);
-      border-color: var(--accent);
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-alt);
+      color: var(--accent-text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
     }
 
     .btn-theme-pill {
@@ -182,35 +215,136 @@
       background-color: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8125rem;
+      font-size: 0.85rem;
       font-weight: 700;
+      align-self: center;
     }
 
     .btn-theme-pill:hover {
       border-color: var(--accent);
-      background-color: var(--bg);
+      background-color: var(--surface-alt);
     }
 
     .swatch-dot {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background-color: var(--accent);
-      border: 1px solid rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(0, 0, 0, 0.22);
       flex-shrink: 0;
     }
 
-    /* App Header */
-    .app-header {
+    .nav-flush-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 0 20px;
+      border: none;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-flush-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      padding: 10px 18px 16px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .mobile-nav-drawer.open {
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Tinted Demo Notice Strip */
+    .demo-strip {
+      background-color: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.84rem;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .demo-strip-text {
+      color: var(--text);
+    }
+
+    .demo-strip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .btn-mini:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .btn-mini-danger {
+      color: var(--expense-text);
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-mini-danger:hover {
+      background-color: var(--expense-bg);
+      border-color: var(--expense);
+    }
+
+    /* Workspace Header + Tab Rail */
+    .workspace-head {
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 20px 0 0;
     }
 
-    .header-top {
+    .workspace-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 16px;
@@ -218,8 +352,7 @@
 
     h1 {
       margin: 0 0 4px;
-      font-family: inherit;
-      font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.025em;
@@ -229,86 +362,6 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 0.92rem;
-    }
-
-    .header-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .main-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .main-tab {
-      min-height: 44px;
-      padding: 10px 16px;
-      border: 1px solid transparent;
-      border-bottom: none;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      background-color: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.9375rem;
-      font-weight: 700;
-    }
-
-    .main-tab:hover {
-      background-color: var(--surface-alt);
-      color: var(--text);
-    }
-
-    .main-tab[aria-selected="true"] {
-      background-color: var(--bg);
-      color: var(--accent-text);
-      border-color: var(--border);
-      box-shadow: 0 1px 0 var(--bg);
-    }
-
-    main {
-      padding: 22px 0 44px;
-    }
-
-    .panel-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-
-    .card h2 {
-      margin: 0 0 14px;
-      font-family: inherit;
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-
-    .summary-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .summary-header h2 {
-      margin: 0;
-      font-family: inherit;
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
     }
 
     .period-group {
@@ -327,6 +380,7 @@
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .chip-btn:hover {
@@ -339,85 +393,178 @@
       color: var(--accent-ink);
     }
 
-    .metrics-grid {
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .main-tab {
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-tab:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .main-tab[aria-selected="true"] {
+      background-color: var(--bg);
+      color: var(--accent-text);
+      border-color: var(--border);
+      border-bottom-color: var(--accent);
+    }
+
+    main {
+      padding: 24px 0 52px;
+    }
+
+    /* Deep Navy Hero Cashflow Card (Aligned with Home Navy Band) */
+    .navy-summary-card {
+      background-color: var(--navy-band);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 18px;
+      box-shadow: 0 12px 30px rgba(9, 30, 66, 0.14);
     }
 
-    .metric-box {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    .metric-box-net {
-      border-color: rgba(var(--accent-rgb), 0.45);
-      background-color: var(--accent-soft);
-    }
-
-    .metric-label {
+    .navy-label {
       display: block;
       font-size: 0.8125rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #CBD5E1;
       margin-bottom: 4px;
     }
 
-    .metric-value {
-      font-family: inherit;
-      font-size: 1.4rem;
+    .navy-net-value {
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 6px;
     }
 
-    .metric-income {
-      color: var(--income-text);
+    .navy-net-pos {
+      color: #86EFAC;
     }
 
-    .metric-expense {
-      color: var(--expense-text);
+    .navy-net-neg {
+      color: #FCA5A5;
     }
 
-    /* Real-data cashflow ratio bar */
-    .ratio-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 18px;
+    .navy-sub-meta {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      margin-bottom: 14px;
     }
 
     .ratio-labels {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .ratio-track {
       height: 10px;
       border-radius: 999px;
-      background-color: var(--surface-alt);
+      background-color: rgba(255, 255, 255, 0.14);
       overflow: hidden;
       display: flex;
     }
 
     .ratio-fill-in {
-      background-color: var(--income);
+      background-color: #4ADE80;
       height: 100%;
       transition: width 0.25s ease;
     }
 
     .ratio-fill-out {
-      background-color: var(--expense);
+      background-color: #F87171;
       height: 100%;
       transition: width 0.25s ease;
+    }
+
+    .navy-right-stack {
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+
+    .navy-tiles-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .navy-tile {
+      background-color: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .navy-tile-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .method-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .method-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+    }
+
+    /* Cards & Grids */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
 
     .form-stack {
@@ -441,6 +588,10 @@
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .type-btn.active-income {
@@ -453,6 +604,31 @@
       background-color: var(--expense-bg);
       border-color: var(--expense);
       color: var(--expense-text);
+    }
+
+    .preset-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
     }
 
     .field {
@@ -479,6 +655,14 @@
       font-size: 0.9375rem;
     }
 
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14);
+    }
+
     .two-col-fields {
       display: grid;
       grid-template-columns: 1fr;
@@ -489,14 +673,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
@@ -516,25 +702,16 @@
 
     .btn-secondary:hover {
       background-color: var(--surface-alt);
-    }
-
-    .btn-danger-outline {
-      background-color: var(--surface);
-      border-color: var(--expense);
-      color: var(--expense-text);
-    }
-
-    .btn-danger-outline:hover {
-      background-color: var(--expense-bg);
+      border-color: var(--accent);
     }
 
     .btn-wa {
-      background-color: #15803D;
+      background-color: var(--wa);
       color: #FFFFFF;
     }
 
     .btn-wa:hover {
-      background-color: #116630;
+      background-color: var(--wa-hover);
     }
 
     .alert-box {
@@ -567,11 +744,39 @@
       color: var(--income-text);
     }
 
+    /* Transaction History List */
     .list-toolbar {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .search-box-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box-wrap input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
     }
 
     .tx-list {
@@ -584,8 +789,8 @@
 
     .tx-item {
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -594,9 +799,37 @@
       background-color: var(--bg);
     }
 
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .tx-dir-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tx-dir-in {
+      background-color: var(--income-bg);
+      color: var(--income-text);
+    }
+
+    .tx-dir-out {
+      background-color: var(--expense-bg);
+      color: var(--expense-text);
+    }
+
     .tx-main {
       min-width: 0;
-      flex: 1 1 200px;
+      flex: 1;
     }
 
     .tx-title {
@@ -607,7 +840,7 @@
     }
 
     .tx-meta {
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -623,9 +856,17 @@
       white-space: nowrap;
     }
 
+    .metric-income {
+      color: var(--income-text);
+    }
+
+    .metric-expense {
+      color: var(--expense-text);
+    }
+
     .tx-badge-demo {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background-color: var(--surface-alt);
       color: var(--text-muted);
@@ -660,8 +901,8 @@
 
     .empty-state {
       border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
       text-align: center;
       background-color: var(--bg);
     }
@@ -684,9 +925,55 @@
       gap: 8px;
     }
 
+    /* HPP Calculator Highlight */
+    .hpp-highlight {
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hpp-highlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hpp-big-profit {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hpp-margin-badge {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hpp-margin-track {
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .hpp-margin-bar {
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 0.2s ease;
+    }
+
     .hpp-results {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hpp-row {
@@ -700,21 +987,35 @@
       border: 1px solid var(--border);
     }
 
-    .hpp-row strong {
-      font-size: 1.05rem;
+    /* Tab 3: WA Preview Card */
+    .wa-report-card {
+      background-color: var(--wa-soft);
+      border: 1px solid rgba(21, 128, 61, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .wa-report-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .report-pre {
       margin: 0 0 14px;
       padding: 14px;
-      background-color: var(--bg);
+      background-color: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       white-space: pre-wrap;
       word-break: break-word;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8375rem;
-      line-height: 1.5;
+      font-size: 0.84rem;
+      line-height: 1.52;
     }
 
     .report-actions {
@@ -731,11 +1032,58 @@
       margin-top: 8px;
     }
 
+    .method-table {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Compact Deep Navy Footer (Aligned with Home) */
     .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 18px 0 28px;
-      color: var(--text-muted);
-      font-size: 0.8125rem;
+      background-color: var(--navy-footer);
+      color: #E2E8F0;
+      padding: 28px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 14px;
+      color: #CBD5E1;
+      font-size: 0.8rem;
     }
 
     @media (min-width: 640px) {
@@ -743,8 +1091,8 @@
         padding: 0 24px;
       }
 
-      .metrics-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .navy-tiles-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .two-col-fields {
@@ -756,58 +1104,140 @@
         align-items: center;
         justify-content: space-between;
       }
+
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .nav-flush-cta {
+        display: inline-flex;
+      }
+
+      .mobile-menu-btn,
+      .mobile-nav-drawer {
+        display: none !important;
+      }
+
+      .navy-summary-card {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 26px;
+      }
     }
 
     @media (min-width: 920px) {
       .panel-grid-two {
-        grid-template-columns: 360px minmax(0, 1fr);
+        grid-template-columns: 370px minmax(0, 1fr);
+      }
+
+      .sticky-form-card {
+        position: sticky;
+        top: 78px;
       }
 
       .panel-grid-hpp {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .panel-grid-report {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
+  <header class="site-header">
     <div class="container">
-      <div class="demo-banner-inner">
-        <div class="demo-note-wrap">
-          <span class="demo-badge">CONTOH DEMO</span>
-          <span>Data tersimpan lokal di browser perangkat Anda. Data berlabel [Contoh] dapat dikosongkan kapan saja.</span>
+      <div class="topbar">
+        <div class="nav-left">
+          <a class="brand" href="../index.html">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="var(--accent)"/>
+              <rect x="6" y="6" width="6.5" height="15" rx="2" fill="var(--accent-ink)"/>
+              <rect x="15.5" y="6" width="6.5" height="10" rx="2" fill="var(--accent-ink)"/>
+            </svg>
+            <span>AB Demo</span>
+            <span class="brand-badge">REKAP KAS</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Navigasi demo">
+            <a class="nav-link" href="../index.html">Beranda</a>
+            <a class="nav-link" href="../katalog-wa/index.html">Katalog 9:16</a>
+          </nav>
         </div>
-        <div class="banner-actions">
+
+        <div class="nav-right">
           <button type="button" class="btn-theme-pill" data-open-theme>
             <span class="swatch-dot" data-theme-swatch-dot></span>
             <span>Tema Warna</span>
           </button>
-          <a class="banner-link" href="../index.html">Daftar Demo</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>Menu</span>
+          </button>
+          <button type="button" id="btn-top-to-report" class="nav-flush-cta">Buat Laporan WA</button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigasi seluler">
+      <a class="nav-link" href="../index.html">Beranda Demo</a>
+      <a class="nav-link" href="../katalog-wa/index.html">Demo Katalog 9:16</a>
+      <button type="button" id="btn-mobile-to-report" class="btn btn-primary">Buka Laporan WA</button>
+    </nav>
+  </header>
+
+  <div class="demo-strip">
+    <div class="container">
+      <div class="demo-strip-inner">
+        <span class="demo-strip-text">
+          <strong>Mode Demo Lokal:</strong> Catatan tersimpan di browser perangkat Anda. Data berlabel [Contoh] dapat dikosongkan kapan saja.
+        </span>
+        <div class="demo-strip-actions">
+          <button id="btn-seed-demo" type="button" class="btn-mini">Muat Data Contoh</button>
+          <button id="btn-clear-all" type="button" class="btn-mini btn-mini-danger">Kosongkan Data</button>
         </div>
       </div>
     </div>
   </div>
 
-  <header class="app-header">
+  <section class="workspace-head" aria-label="Identitas usaha dan menu utama">
     <div class="container">
-      <div class="header-top">
+      <div class="workspace-top">
         <div>
           <h1 id="biz-title">Rekap Usaha (Contoh Demo)</h1>
-          <p class="header-sub">Catat pemasukan, pengeluaran, hitung margin produk, dan buat laporan tutup buku WhatsApp.</p>
+          <p class="header-sub">Catat uang masuk dan keluar, simulasikan HPP &amp; margin marketplace, lalu kirim laporan tutup buku ke WhatsApp.</p>
         </div>
-        <div class="header-tools">
-          <button id="btn-seed-demo" type="button" class="btn btn-secondary">Muat Data Contoh</button>
-          <button id="btn-clear-all" type="button" class="btn btn-danger-outline">Kosongkan Data</button>
+        <div id="period-filters" class="period-group" role="group" aria-label="Filter periode ringkasan">
+          <button type="button" class="chip-btn" data-period="today" aria-pressed="false">Hari Ini</button>
+          <button type="button" class="chip-btn" data-period="month" aria-pressed="false">Bulan Ini</button>
+          <button type="button" class="chip-btn" data-period="all" aria-pressed="true">Semua</button>
         </div>
       </div>
 
       <nav class="main-tabs" role="tablist" aria-label="Menu utama aplikasi">
-        <button id="tab-btn-catatan" type="button" class="main-tab" role="tab" aria-selected="true" aria-controls="panel-catatan">Catatan</button>
-        <button id="tab-btn-hpp" type="button" class="main-tab" role="tab" aria-selected="false" aria-controls="panel-hpp">Hitung HPP</button>
-        <button id="tab-btn-laporan" type="button" class="main-tab" role="tab" aria-selected="false" aria-controls="panel-laporan">Laporan WA</button>
+        <button id="tab-btn-catatan" type="button" class="main-tab" role="tab" aria-selected="true" aria-controls="panel-catatan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 14h6"/></svg>
+          <span>Catatan Kas</span>
+        </button>
+        <button id="tab-btn-hpp" type="button" class="main-tab" role="tab" aria-selected="false" aria-controls="panel-hpp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+          <span>Kalkulator HPP</span>
+        </button>
+        <button id="tab-btn-laporan" type="button" class="main-tab" role="tab" aria-selected="false" aria-controls="panel-laporan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Laporan WA &amp; CSV</span>
+        </button>
       </nav>
     </div>
-  </header>
+  </section>
 
   <main>
     <div class="container">
@@ -815,53 +1245,62 @@
 
       <!-- TAB 1: CATATAN -->
       <section id="panel-catatan" role="tabpanel" aria-labelledby="tab-btn-catatan">
-        <div class="summary-header">
-          <h2>Ringkasan Arus Kas</h2>
-          <div id="period-filters" class="period-group" role="group" aria-label="Filter periode ringkasan">
-            <button type="button" class="chip-btn" data-period="today" aria-pressed="false">Hari Ini</button>
-            <button type="button" class="chip-btn" data-period="month" aria-pressed="false">Bulan Ini</button>
-            <button type="button" class="chip-btn" data-period="all" aria-pressed="true">Semua</button>
-          </div>
-        </div>
+        <!-- Deep Navy Cashflow Hero Summary -->
+        <div class="navy-summary-card" aria-label="Ringkasan arus kas">
+          <div>
+            <span class="navy-label">Saldo Bersih (<span id="sum-period-name">Semua Catatan</span>)</span>
+            <div id="sum-net" class="navy-net-value tabular navy-net-pos">Rp0</div>
+            <div id="sum-tx-count" class="navy-sub-meta">0 transaksi tercatat</div>
 
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <span class="metric-label">Total Pemasukan</span>
-            <span id="sum-income" class="metric-value metric-income tabular">+Rp0</span>
+            <div class="ratio-labels">
+              <span id="ratio-in-label" class="tabular" style="color:#86EFAC;">Pemasukan 0%</span>
+              <span id="ratio-out-label" class="tabular" style="color:#FCA5A5;">Pengeluaran 0%</span>
+            </div>
+            <div class="ratio-track">
+              <div id="ratio-in-bar" class="ratio-fill-in" style="width: 0%;"></div>
+              <div id="ratio-out-bar" class="ratio-fill-out" style="width: 0%;"></div>
+            </div>
           </div>
-          <div class="metric-box">
-            <span class="metric-label">Total Pengeluaran</span>
-            <span id="sum-expense" class="metric-value metric-expense tabular">-Rp0</span>
-          </div>
-          <div class="metric-box metric-box-net">
-            <span class="metric-label">Saldo Bersih</span>
-            <span id="sum-net" class="metric-value tabular">Rp0</span>
-          </div>
-        </div>
 
-        <div class="ratio-card" aria-label="Proporsi pemasukan dan pengeluaran">
-          <div class="ratio-labels">
-            <span id="ratio-in-label" class="metric-income tabular">Pemasukan 0%</span>
-            <span id="ratio-out-label" class="metric-expense tabular">Pengeluaran 0%</span>
-          </div>
-          <div class="ratio-track">
-            <div id="ratio-in-bar" class="ratio-fill-in" style="width: 50%;"></div>
-            <div id="ratio-out-bar" class="ratio-fill-out" style="width: 50%;"></div>
+          <div class="navy-right-stack">
+            <div class="navy-tiles-pair">
+              <div class="navy-tile">
+                <span class="navy-label">Total Pemasukan</span>
+                <div id="sum-income" class="navy-tile-val tabular" style="color:#86EFAC;">+Rp0</div>
+              </div>
+              <div class="navy-tile">
+                <span class="navy-label">Total Pengeluaran</span>
+                <div id="sum-expense" class="navy-tile-val tabular" style="color:#FCA5A5;">-Rp0</div>
+              </div>
+            </div>
+            <div id="method-summary-chips" class="method-chips-row"></div>
           </div>
         </div>
 
         <div class="panel-grid panel-grid-two">
-          <div class="card">
+          <div class="card sticky-form-card">
             <h2>Tambah Transaksi</h2>
             <form id="tx-form" class="form-stack" novalidate>
               <div class="type-toggle" role="group" aria-label="Jenis transaksi">
-                <button id="btn-type-income" type="button" class="type-btn active-income" aria-pressed="true">Pemasukan</button>
-                <button id="btn-type-expense" type="button" class="type-btn" aria-pressed="false">Pengeluaran</button>
+                <button id="btn-type-income" type="button" class="type-btn active-income" aria-pressed="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  <span>Pemasukan</span>
+                </button>
+                <button id="btn-type-expense" type="button" class="type-btn" aria-pressed="false">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  <span>Pengeluaran</span>
+                </button>
               </div>
 
               <div class="field">
                 <label for="tx-amount">Nominal (Rp)</label>
                 <input id="tx-amount" type="number" inputmode="numeric" min="1" step="100" placeholder="Contoh: 75000" required>
+                <div class="preset-chips-row" aria-label="Nominal cepat">
+                  <button type="button" class="preset-chip" data-quick-amount="25000">+25rb</button>
+                  <button type="button" class="preset-chip" data-quick-amount="50000">+50rb</button>
+                  <button type="button" class="preset-chip" data-quick-amount="100000">+100rb</button>
+                  <button type="button" class="preset-chip" data-quick-amount="250000">+250rb</button>
+                </div>
               </div>
 
               <div class="two-col-fields">
@@ -901,8 +1340,9 @@
                 <button type="button" class="chip-btn" data-type="income" aria-pressed="false">Masuk</button>
                 <button type="button" class="chip-btn" data-type="expense" aria-pressed="false">Keluar</button>
               </div>
-              <div class="field" style="flex:1;max-width:260px;">
+              <div class="search-box-wrap">
                 <label for="tx-search" class="sr-only">Cari transaksi</label>
+                <svg class="search-box-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input id="tx-search" type="search" placeholder="Cari catatan atau kategori...">
               </div>
             </div>
@@ -955,11 +1395,34 @@
                   <input id="hpp-price" type="number" inputmode="numeric" min="0" value="32000">
                 </div>
               </div>
+
+              <div class="field">
+                <span style="font-size:0.8125rem;font-weight:700;color:var(--text-muted);">Hitung Cepat Harga Jual Sesuai Target Margin:</span>
+                <div class="preset-chips-row">
+                  <button type="button" class="preset-chip" data-target-margin="25">Target 25%</button>
+                  <button type="button" class="preset-chip" data-target-margin="35">Target 35%</button>
+                  <button type="button" class="preset-chip" data-target-margin="50">Target 50%</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="card">
             <h2>Hasil Hitungan per Pcs</h2>
+
+            <div class="hpp-highlight">
+              <div class="hpp-highlight-top">
+                <div>
+                  <span style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-muted);">Laba Bersih per Pcs</span>
+                  <span id="hpp-profit" class="hpp-big-profit tabular">Rp0</span>
+                </div>
+                <span class="hpp-margin-badge tabular">Margin <strong id="hpp-margin">0%</strong></span>
+              </div>
+              <div class="hpp-margin-track">
+                <div id="hpp-margin-bar" class="hpp-margin-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
             <div class="hpp-results">
               <div class="hpp-row">
                 <span>Potongan Admin Marketplace</span>
@@ -968,14 +1431,6 @@
               <div class="hpp-row">
                 <span>Total Modal Keluar</span>
                 <strong id="hpp-total-cost" class="tabular">Rp0</strong>
-              </div>
-              <div class="hpp-row">
-                <span>Laba Bersih per Pcs</span>
-                <strong id="hpp-profit" class="tabular">Rp0</strong>
-              </div>
-              <div class="hpp-row">
-                <span>Persentase Margin</span>
-                <strong id="hpp-margin" class="tabular">0%</strong>
               </div>
               <div class="hpp-row">
                 <span>Simulasi Laba (jika 30 Pcs / Bulan)</span>
@@ -992,20 +1447,35 @@
 
       <!-- TAB 3: LAPORAN WA -->
       <section id="panel-laporan" role="tabpanel" aria-labelledby="tab-btn-laporan" hidden>
-        <div class="card">
-          <div class="summary-header">
-            <h2>Pratinjau Laporan Tutup Buku</h2>
-            <span class="header-sub" id="report-period-label">Periode: Semua</span>
+        <div class="panel-grid panel-grid-report">
+          <div class="wa-report-card">
+            <div class="wa-report-head">
+              <div>
+                <h2 style="margin:0;color:var(--wa-text);">Pratinjau Laporan Tutup Buku</h2>
+                <span class="header-sub" id="report-period-label" style="color:var(--wa-text);">Periode: Semua</span>
+              </div>
+              <button id="btn-copy-report" type="button" class="btn btn-secondary">Salin Laporan</button>
+            </div>
+
+            <pre id="report-pre" class="report-pre"></pre>
+
+            <div class="report-actions">
+              <a id="btn-wa-report" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>Kirim ke WhatsApp</span>
+              </a>
+            </div>
           </div>
 
-          <pre id="report-pre" class="report-pre"></pre>
+          <div class="card">
+            <h2>Ringkasan Metode &amp; Ekspor</h2>
+            <p class="header-sub" style="margin-bottom:14px;">Rincian pemasukan pada periode aktif serta tombol unduh berkas CSV untuk arsip Excel atau Google Sheets.</p>
 
-          <div class="report-actions">
-            <button id="btn-copy-report" type="button" class="btn btn-primary">Salin Laporan</button>
-            <a id="btn-wa-report" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">Kirim ke WhatsApp</a>
-            <button id="btn-download-csv" type="button" class="btn btn-secondary">Download CSV</button>
+            <div id="report-method-table" class="method-table"></div>
+
+            <button id="btn-download-csv" type="button" class="btn btn-primary" style="width:100%;">Download Rekap CSV</button>
+            <div id="report-status" class="status-text" role="status" aria-live="polite"></div>
           </div>
-          <div id="report-status" class="status-text" role="status" aria-live="polite"></div>
         </div>
       </section>
     </div>
@@ -1013,13 +1483,32 @@
 
   <footer class="site-footer">
     <div class="container">
-      Contoh Demo Mini Rekap Order &amp; Kas Mikro. Data disimpan di perangkat Anda sendiri melalui browser.
+      <div class="footer-top">
+        <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">AB Demo Rekap Order &amp; Kas Mikro</div>
+        <div class="footer-links">
+          <a href="../index.html">Beranda Demo</a>
+          <a href="../katalog-wa/index.html">Katalog 9:16</a>
+          <button type="button" data-open-theme>Ganti Warna Tema</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Contoh Demo Mini Rekap Order &amp; Kas Mikro. Data disimpan di perangkat Anda sendiri melalui browser.
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
+
+      // Mobile navigation drawer
+      var menuToggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      menuToggleBtn.addEventListener('click', function () {
+        var open = mobileDrawer.classList.toggle('open');
+        menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
 
       var STORAGE_KEY = 'ab_demo_rekap_kas_v1';
       var CATEGORIES = {
@@ -1152,6 +1641,18 @@
         });
       });
 
+      document.getElementById('btn-top-to-report').addEventListener('click', function () {
+        switchTab(2);
+        document.getElementById('tab-btn-laporan').focus();
+      });
+
+      document.getElementById('btn-mobile-to-report').addEventListener('click', function () {
+        mobileDrawer.classList.remove('open');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        switchTab(2);
+        document.getElementById('tab-btn-laporan').focus();
+      });
+
       function formatRp(n) {
         return 'Rp' + Math.round(Number(n || 0)).toLocaleString('id-ID');
       }
@@ -1206,6 +1707,15 @@
       btnTypeIncome.addEventListener('click', function () { setFormType('income'); });
       btnTypeExpense.addEventListener('click', function () { setFormType('expense'); });
 
+      document.querySelectorAll('[data-quick-amount]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var addVal = Number(btn.getAttribute('data-quick-amount')) || 0;
+          var curVal = Math.max(0, Number(txAmountEl.value) || 0);
+          txAmountEl.value = String(curVal + addVal);
+          txErrorEl.classList.remove('visible');
+        });
+      });
+
       txForm.addEventListener('submit', function (e) {
         e.preventDefault();
         txSuccessEl.classList.remove('visible');
@@ -1244,9 +1754,12 @@
         renderAll();
       });
 
+      var sumPeriodNameEl = document.getElementById('sum-period-name');
       var sumIncomeEl = document.getElementById('sum-income');
       var sumExpenseEl = document.getElementById('sum-expense');
       var sumNetEl = document.getElementById('sum-net');
+      var sumTxCountEl = document.getElementById('sum-tx-count');
+      var methodChipsEl = document.getElementById('method-summary-chips');
       var ratioInLabelEl = document.getElementById('ratio-in-label');
       var ratioOutLabelEl = document.getElementById('ratio-out-label');
       var ratioInBarEl = document.getElementById('ratio-in-bar');
@@ -1289,16 +1802,24 @@
         var periodList = filterByPeriod(state.transactions);
         var inc = 0;
         var exp = 0;
+        var byMethod = {};
+
         periodList.forEach(function (tx) {
-          if (tx.type === 'income') inc += tx.amount;
-          else exp += tx.amount;
+          if (tx.type === 'income') {
+            inc += tx.amount;
+            byMethod[tx.method] = (byMethod[tx.method] || 0) + tx.amount;
+          } else {
+            exp += tx.amount;
+          }
         });
         var net = inc - exp;
 
+        sumPeriodNameEl.textContent = periodLabelText();
         sumIncomeEl.textContent = '+' + formatRp(inc);
         sumExpenseEl.textContent = '-' + formatRp(exp);
         sumNetEl.textContent = (net < 0 ? '-' : '') + formatRp(Math.abs(net));
-        sumNetEl.className = 'metric-value tabular ' + (net >= 0 ? 'metric-income' : 'metric-expense');
+        sumNetEl.className = 'navy-net-value tabular ' + (net >= 0 ? 'navy-net-pos' : 'navy-net-neg');
+        sumTxCountEl.textContent = periodList.length + ' transaksi tercatat pada periode ini';
 
         var totalFlow = inc + exp;
         var inPct = totalFlow > 0 ? Math.round((inc / totalFlow) * 100) : 0;
@@ -1307,6 +1828,15 @@
         ratioOutLabelEl.textContent = 'Pengeluaran ' + outPct + '%';
         ratioInBarEl.style.width = (totalFlow > 0 ? inPct : 0) + '%';
         ratioOutBarEl.style.width = (totalFlow > 0 ? outPct : 0) + '%';
+
+        var mKeys = Object.keys(byMethod);
+        if (mKeys.length === 0) {
+          methodChipsEl.innerHTML = '<span class="method-chip">Belum ada pemasukan periode ini</span>';
+        } else {
+          methodChipsEl.innerHTML = mKeys.map(function (k) {
+            return '<span class="method-chip tabular">' + escapeHtml(k) + ': ' + formatRp(byMethod[k]) + '</span>';
+          }).join('');
+        }
       }
 
       function renderList() {
@@ -1348,11 +1878,17 @@
           var amtClass = isIncome ? 'metric-income' : 'metric-expense';
           var isConfirming = state.confirmDeleteId === tx.id;
           var demoBadge = tx.isDemo ? '<span class="tx-badge-demo">[Contoh]</span>' : '';
+          var dirIcon = isIncome
+            ? '<div class="tx-dir-icon tx-dir-in" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>'
+            : '<div class="tx-dir-icon tx-dir-out" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>';
 
           li.innerHTML =
-            '<div class="tx-main">' +
-              '<div class="tx-title">' + demoBadge + escapeHtml(tx.note) + '</div>' +
-              '<div class="tx-meta">' + (isIncome ? 'Masuk' : 'Keluar') + ' | ' + escapeHtml(tx.category) + ' | ' + escapeHtml(tx.method) + ' | ' + escapeHtml(tx.date) + '</div>' +
+            '<div class="tx-left">' +
+              dirIcon +
+              '<div class="tx-main">' +
+                '<div class="tx-title">' + demoBadge + escapeHtml(tx.note) + '</div>' +
+                '<div class="tx-meta">' + (isIncome ? 'Masuk' : 'Keluar') + ' • ' + escapeHtml(tx.category) + ' • ' + escapeHtml(tx.method) + ' • ' + escapeHtml(tx.date) + '</div>' +
+              '</div>' +
             '</div>' +
             '<div class="tx-right">' +
               '<span class="tx-amount tabular ' + amtClass + '">' + sign + formatRp(tx.amount) + '</span>' +
@@ -1412,6 +1948,7 @@
       var hppTotalCostEl = document.getElementById('hpp-total-cost');
       var hppProfitEl = document.getElementById('hpp-profit');
       var hppMarginEl = document.getElementById('hpp-margin');
+      var hppMarginBarEl = document.getElementById('hpp-margin-bar');
       var hppMonthlyEl = document.getElementById('hpp-monthly');
       var hppWarningEl = document.getElementById('hpp-warning');
       var btnHppToTx = document.getElementById('btn-hpp-to-tx');
@@ -1430,8 +1967,9 @@
         hppFeeRpEl.textContent = formatRp(feeRp);
         hppTotalCostEl.textContent = formatRp(totalModal);
         hppProfitEl.textContent = (profit < 0 ? '-' : '') + formatRp(Math.abs(profit));
-        hppProfitEl.className = 'tabular ' + (profit >= 0 ? 'metric-income' : 'metric-expense');
+        hppProfitEl.className = 'hpp-big-profit tabular ' + (profit >= 0 ? 'metric-income' : 'metric-expense');
         hppMarginEl.textContent = marginPct.toFixed(1) + '%';
+        hppMarginBarEl.style.width = Math.max(0, Math.min(100, marginPct)) + '%';
         hppMonthlyEl.textContent = (profit < 0 ? '-' : '') + formatRp(Math.abs(profit * 30));
 
         if (price === 0) {
@@ -1452,6 +1990,24 @@
         el.addEventListener('input', calcHpp);
       });
 
+      document.querySelectorAll('[data-target-margin]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetMargin = Number(btn.getAttribute('data-target-margin')) || 25;
+          var cost = Math.max(0, Number(hppCostEl.value) || 0);
+          var pack = Math.max(0, Number(hppPackEl.value) || 0);
+          var feePct = Math.max(0, Number(hppFeeEl.value) || 0);
+          var denom = 1 - (feePct + targetMargin) / 100;
+          if (denom <= 0.05) {
+            hppWarningEl.textContent = 'Gabungan biaya admin dan target margin melebihi 95%. Turunkan biaya admin atau target margin.';
+            hppWarningEl.classList.add('visible');
+            return;
+          }
+          var recommended = Math.ceil(((cost + pack) / denom) / 500) * 500;
+          hppPriceEl.value = String(recommended);
+          calcHpp();
+        });
+      });
+
       btnHppToTx.addEventListener('click', function () {
         var price = Math.round(Math.max(0, Number(hppPriceEl.value) || 0));
         var prod = hppProductEl.value.trim() || 'Produk';
@@ -1466,12 +2022,13 @@
       // Laporan WA & CSV
       var reportPeriodLabelEl = document.getElementById('report-period-label');
       var reportPreEl = document.getElementById('report-pre');
+      var reportMethodTableEl = document.getElementById('report-method-table');
       var btnCopyReport = document.getElementById('btn-copy-report');
       var btnWaReport = document.getElementById('btn-wa-report');
       var btnDownloadCsv = document.getElementById('btn-download-csv');
       var reportStatusEl = document.getElementById('report-status');
 
-      function buildReportText() {
+      function buildReportData() {
         var periodList = filterByPeriod(state.transactions);
         var inc = 0;
         var exp = 0;
@@ -1506,18 +2063,27 @@
           });
         }
 
-        return lines.join('\n');
+        return { text: lines.join('\n'), byMethod: byMethod, count: periodList.length };
       }
 
       function renderReport() {
         reportPeriodLabelEl.textContent = 'Periode: ' + periodLabelText();
-        var text = buildReportText();
-        reportPreEl.textContent = text;
-        btnWaReport.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(text));
+        var data = buildReportData();
+        reportPreEl.textContent = data.text;
+        btnWaReport.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(data.text));
+
+        var keys = Object.keys(data.byMethod);
+        if (keys.length === 0) {
+          reportMethodTableEl.innerHTML = '<div class="hpp-row"><span>Pemasukan Periode Ini</span><strong class="tabular">Rp0</strong></div>';
+        } else {
+          reportMethodTableEl.innerHTML = keys.map(function (k) {
+            return '<div class="hpp-row"><span>' + escapeHtml(k) + '</span><strong class="tabular metric-income">' + formatRp(data.byMethod[k]) + '</strong></div>';
+          }).join('');
+        }
       }
 
       btnCopyReport.addEventListener('click', function () {
-        var text = buildReportText();
+        var text = buildReportData().text;
         function ok() {
           reportStatusEl.textContent = 'Laporan berhasil disalin.';
           window.setTimeout(function () {
