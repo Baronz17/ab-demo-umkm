@@ -46,7 +46,7 @@ let initPromise = null;
 export async function ensureFirebaseReady() {
   if (initPromise) return initPromise;
   initPromise = (async () => {
-    const res = await fetch('/firebase-applet-config.json');
+    const res = await fetch('/api/firebase-config');
     if (!res.ok) {
       throw new Error('Konfigurasi Firebase tidak ditemukan.');
     }

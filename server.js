@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { DEFAULT_CATALOG_PRODUCTS } from './lib/default-catalog.js';
@@ -70,6 +71,43 @@ async function sendFonnteMessage(target, message) {
     return { sent: false, reason: 'network_error' };
   }
 }
+
+function loadFirebaseClientConfig() {
+  let fileCfg = {};
+  const cfgPath = path.join(__dirname, 'firebase-applet-config.json');
+  try {
+    if (fs.existsSync(cfgPath)) {
+      fileCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) || {};
+    }
+  } catch (err) {
+    console.error('Failed to read firebase-applet-config.json:', err?.message || err);
+  }
+  const merged = {
+    projectId: process.env.FIREBASE_PROJECT_ID || fileCfg.projectId || '',
+    appId: process.env.FIREBASE_APP_ID || fileCfg.appId || '',
+    apiKey: process.env.FIREBASE_API_KEY || fileCfg.apiKey || '',
+    authDomain: process.env.FIREBASE_AUTH_DOMAIN || fileCfg.authDomain || '',
+    firestoreDatabaseId: process.env.FIREBASE_FIRESTORE_DATABASE_ID || fileCfg.firestoreDatabaseId || '',
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET || fileCfg.storageBucket || '',
+    messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID || fileCfg.messagingSenderId || '',
+    measurementId: process.env.FIREBASE_MEASUREMENT_ID || fileCfg.measurementId || '',
+    oAuthClientId: process.env.FIREBASE_OAUTH_CLIENT_ID || fileCfg.oAuthClientId || '',
+    recaptchaSiteKey: process.env.FIREBASE_RECAPTCHA_SITE_KEY || fileCfg.recaptchaSiteKey || '',
+  };
+  if (!merged.apiKey || !merged.projectId || !merged.appId) {
+    return null;
+  }
+  return merged;
+}
+
+app.get('/api/firebase-config', (_req, res) => {
+  const cfg = loadFirebaseClientConfig();
+  if (!cfg) {
+    return res.status(503).json({ error: 'Konfigurasi Firebase belum tersedia di server.' });
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(cfg);
+});
 
 // ---------- Shared Store Bridge (Katalog + Rekap Kas + Webhook) ----------
 app.get('/api/store/catalog', (_req, res) => {
@@ -403,7 +441,7 @@ app.post('/api/sheets/sync-all', async (req, res) => {
   }
 });
 
-// Prevent serving server/project internal files directly (firebase-applet-config.json is public web client config)
+// Prevent serving server/project internal files directly
 const BLOCKED_PATHS = new Set([
   '/server.js',
   '/package.json',
@@ -412,6 +450,7 @@ const BLOCKED_PATHS = new Set([
   '/eslint.config.mjs',
   '/firestore.rules',
   '/firebase-blueprint.json',
+  '/firebase-applet-config.json',
   '/security_spec.md',
   '/bun.lock',
 ]);
