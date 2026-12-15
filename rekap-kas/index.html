@@ -1186,7 +1186,7 @@
           <nav class="desktop-nav" aria-label="Navigasi demo">
             <a class="nav-link" href="../index.html">Beranda</a>
             <a class="nav-link" href="../katalog-wa/index.html">Katalog 9:16</a>
-            <a class="nav-link" href="../bot-wa/index.html">Bot WA AI</a>
+            <a class="nav-link" href="../bot-wa/index.html">Preview Bot WA</a>
           </nav>
         </div>
 
@@ -1207,7 +1207,7 @@
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigasi seluler">
       <a class="nav-link" href="../index.html">Beranda Demo</a>
       <a class="nav-link" href="../katalog-wa/index.html">Demo Katalog 9:16</a>
-      <a class="nav-link" href="../bot-wa/index.html">Bot WA AI &amp; Admin Hub</a>
+      <a class="nav-link" href="../bot-wa/index.html">Preview Bot WA</a>
       <button type="button" id="btn-mobile-to-report" class="btn btn-primary">Buka Laporan WA</button>
     </nav>
   </header>
@@ -1505,7 +1505,7 @@
         <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">AB Demo Rekap Order &amp; Kas Mikro</div>
         <div class="footer-links">
           <a href="../index.html">Beranda Demo</a>
-          <a href="../bot-wa/index.html">Bot WA AI</a>
+          <a href="../bot-wa/index.html">Preview Bot WA</a>
           <a href="../katalog-wa/index.html">Katalog 9:16</a>
           <button type="button" data-open-theme>Ganti Warna Tema</button>
         </div>
@@ -2218,54 +2218,9 @@
         renderReport();
       }
 
-      function syncBotTransactionsFromServer() {
-        if (typeof window.fetch !== 'function') return;
-        window.fetch('/api/store/transactions', { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) return null;
-            return res.json();
-          })
-          .then(function (data) {
-            if (!data || !Array.isArray(data.transactions) || data.transactions.length === 0) return;
-            var addedCount = 0;
-            data.transactions.forEach(function (remote) {
-              var remoteId = String(remote.id || remote.txId || '');
-              var remoteOrderCode = String(remote.orderCode || '');
-              var exists = state.transactions.some(function (local) {
-                if (remoteId && local.id === remoteId) return true;
-                if (remoteOrderCode && local.orderCode && local.orderCode === remoteOrderCode) return true;
-                return false;
-              });
-              if (!exists && Number(remote.amount) > 0) {
-                state.transactions.unshift({
-                  id: remoteId || ('bot-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
-                  orderCode: remoteOrderCode || '',
-                  type: remote.type === 'expense' ? 'expense' : 'income',
-                  amount: Math.round(Number(remote.amount)),
-                  category: String(remote.category || (remote.type === 'expense' ? 'Operasional' : 'Penjualan')),
-                  method: String(remote.method || 'Transfer'),
-                  note: String(remote.note || 'Transaksi Bot WA'),
-                  date: String(remote.date || todayIso()),
-                  isDemo: false,
-                  source: 'bot-wa'
-                });
-                addedCount += 1;
-              }
-            });
-            if (addedCount > 0) {
-              saveTransactions(state.transactions);
-              renderAll({ animateTotals: true });
-            }
-          })
-          .catch(function () {
-            // Silent fallback to localStorage data
-          });
-      }
-
       populateCategories();
       calcHpp();
       renderAll();
-      syncBotTransactionsFromServer();
     })();
   </script>
 </body>

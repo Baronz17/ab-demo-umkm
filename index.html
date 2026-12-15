@@ -1157,7 +1157,7 @@
             <a class="nav-link" href="#kustomisasi">Kustomisasi</a>
             <a class="nav-link" href="#generator-preview">Link Prospek</a>
             <a class="nav-link" href="#paket">Paket</a>
-            <a class="nav-link" href="./bot-wa/index.html">Bot WA AI</a>
+            <a class="nav-link" href="./bot-wa/index.html">Preview Bot WA</a>
           </nav>
         </div>
 
@@ -1170,7 +1170,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             <span>Menu</span>
           </button>
-          <a class="nav-flush-cta" href="./bot-wa/index.html">Buka Bot WA AI</a>
+          <a class="nav-flush-cta" href="./bot-wa/index.html">Preview Bot WA</a>
         </div>
       </div>
     </div>
@@ -1182,13 +1182,13 @@
       <a class="nav-link" href="#paket">Daftar Paket Jasa</a>
       <a class="nav-link" href="./katalog-wa/index.html">Demo Katalog 9:16</a>
       <a class="nav-link" href="./rekap-kas/index.html">Demo Rekap Kas</a>
-      <a class="btn btn-primary" href="./bot-wa/index.html">Buka Bot WA AI &amp; Sheets</a>
+      <a class="btn btn-primary" href="./bot-wa/index.html">Lihat Preview Bot WA</a>
     </nav>
   </header>
 
   <div class="announce-bar">
-    Baru: Bot Assistant WhatsApp AI (Admin &amp; Pelanggan) dengan notifikasi order dan sinkronisasi otomatis ke Google Spreadsheets.
-    <a href="./bot-wa/index.html">Coba Bot WA AI</a>
+    Baru: Tampilan preview Bot Asisten WhatsApp (Chat Pelanggan &amp; Admin) dengan simulasi pencatatan otomatis ke Google Spreadsheets.
+    <a href="./bot-wa/index.html">Lihat Preview Chat Bot</a>
   </div>
 
   <main id="top">
@@ -1215,7 +1215,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;">
               <a class="hero-secondary-link" href="./bot-wa/index.html">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Buka Bot WA AI &amp; Admin Hub</span>
+                <span>Lihat Tampilan Chat Bot WA</span>
               </a>
               <a class="hero-secondary-link" href="./rekap-kas/index.html">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
@@ -1320,6 +1320,11 @@
               <span class="feature-tab-title">Rekap Kas &amp; Hitung HPP</span>
               <span class="feature-tab-desc">Catat pemasukan dan pengeluaran harian, cek potongan admin marketplace, lalu ekspor laporan tutup buku ke WhatsApp atau CSV.</span>
             </button>
+
+            <button type="button" class="feature-tab-btn" role="tab" id="ftab-4" aria-selected="false" aria-controls="fpanel-4">
+              <span class="feature-tab-title">Preview Bot Asisten WhatsApp</span>
+              <span class="feature-tab-desc">Lihat ilustrasi chat pelanggan dan admin dengan bot yang membalas otomatis layaknya CS serta mencatat pesanan ke Google Spreadsheets.</span>
+            </button>
           </div>
 
           <div class="tab-stage-card">
@@ -1395,6 +1400,20 @@ Saya ingin memesan produk dari Katalog Web:
                 </div>
               </div>
               <a class="btn btn-primary" href="./rekap-kas/index.html">Buka Demo Rekap Kas</a>
+            </div>
+
+            <!-- Panel 4 -->
+            <div id="fpanel-4" class="stage-panel" role="tabpanel" aria-labelledby="ftab-4" hidden>
+              <div class="stage-wa-box">
+                <strong style="font-size:0.9rem;">Cuplikan Percakapan dengan Bot Asisten WhatsApp:</strong>
+                <pre class="stage-wa-pre">Pelanggan: Halo kak, mau pesan 2 Kopi Robusta &amp; 1 Sambal Roa ya, kirim ke Jl. Kaliurang KM 7.
+
+Bot CS: Siap Kak! Order #ORD-108 (Rp134.000) sudah dicatat otomatis dengan status Menunggu. Notifikasi sudah diteruskan ke Admin ya Kak.
+
+Admin: ACC #ORD-108 sudah lunas transfer BCA.
+Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 otomatis tercatat di Google Sheets.</pre>
+              </div>
+              <a class="btn btn-primary" href="./bot-wa/index.html">Lihat Simulasi Chat Lengkap</a>
             </div>
           </div>
         </div>
@@ -1592,7 +1611,7 @@ Saya ingin memesan produk dari Katalog Web:
       <div class="footer-top">
         <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">AB Demo Layanan UMKM &amp; Seller Online</div>
         <div class="footer-links">
-          <a href="./bot-wa/index.html">Bot WA AI</a>
+          <a href="./bot-wa/index.html">Preview Bot WA</a>
           <a href="./katalog-wa/index.html">Katalog 9:16</a>
           <a href="./rekap-kas/index.html">Rekap Kas</a>
           <a href="#generator-preview">Link Prospek</a>
@@ -1626,16 +1645,18 @@ Saya ingin memesan produk dari Katalog Web:
         }
       });
 
-      // Interactive 3-tab showcase (Trello style)
+      // Interactive 4-tab showcase (Trello style)
       var featureTabs = [
         document.getElementById('ftab-1'),
         document.getElementById('ftab-2'),
-        document.getElementById('ftab-3')
+        document.getElementById('ftab-3'),
+        document.getElementById('ftab-4')
       ];
       var featurePanels = [
         document.getElementById('fpanel-1'),
         document.getElementById('fpanel-2'),
-        document.getElementById('fpanel-3')
+        document.getElementById('fpanel-3'),
+        document.getElementById('fpanel-4')
       ];
 
       featureTabs.forEach(function (tab, idx) {

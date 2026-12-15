@@ -1695,7 +1695,7 @@
       </a>
       <div class="demo-bar-actions">
         <a class="btn-theme-pill" href="../bot-wa/index.html" style="text-decoration:none;">
-          <span>Bot WA AI</span>
+          <span>Preview Bot WA</span>
         </a>
         <button type="button" class="btn-reset-photos-mini" id="btn-reset-photos-mobile" hidden>Reset Foto</button>
         <button type="button" class="btn-theme-pill" data-open-theme>
@@ -1730,7 +1730,7 @@
 
         <div class="guide-actions">
           <a href="../bot-wa/index.html" class="btn-primary-solid" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;">
-            <span>Buka Bot WA AI &amp; Admin Hub</span>
+            <span>Lihat Preview Bot WA</span>
           </a>
           <button type="button" class="btn-theme-pill" data-open-theme style="justify-content:center;">
             <span class="swatch-dot" data-theme-swatch-dot></span>
@@ -3126,56 +3126,11 @@
         else if (document.getElementById('store-info-modal').classList.contains('open')) closeStoreInfo();
       });
 
-      function syncLiveCatalogFromServer() {
-        if (typeof window.fetch !== 'function') return;
-        window.fetch('/api/store/catalog', { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) return null;
-            return res.json();
-          })
-          .then(function (data) {
-            if (!data || !Array.isArray(data.products) || data.products.length === 0) return;
-            var changed = false;
-            data.products.forEach(function (remote) {
-              var remoteCatalogId = Number(remote.catalogId || String(remote.id || '').replace(/\D+/g, ''));
-              var target = PRODUCTS.find(function (p) {
-                return p.id === remoteCatalogId || p.name.toLowerCase() === String(remote.name || '').toLowerCase();
-              });
-              if (target) {
-                if (typeof remote.price === 'number' && remote.price >= 0 && target.price !== remote.price) {
-                  target.price = remote.price;
-                  changed = true;
-                }
-                if (typeof remote.stock === 'number' && target.stock !== remote.stock) {
-                  target.stock = remote.stock;
-                  changed = true;
-                }
-              }
-            });
-            if (changed) {
-              state.cart.forEach(function (item) {
-                var matched = PRODUCTS.find(function (p) { return p.id === item.productId; });
-                if (matched) item.price = matched.price;
-              });
-              renderProducts();
-              updateCartBar();
-              updateWaPreview();
-              if (state.modalProductId) {
-                renderProductModalBody(state.modalProductId);
-              }
-            }
-          })
-          .catch(function () {
-            // Silent fallback to bundled catalog
-          });
-      }
-
       renderCategories();
       renderProducts();
       updateCartBar();
       updateWaPreview();
       updateCustomPhotoControls();
-      syncLiveCatalogFromServer();
     })();
   </script>
 </body>
