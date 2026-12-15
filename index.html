@@ -404,6 +404,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px 8px;
+      perspective: 1100px;
     }
 
     .geo-block-amber {
@@ -431,7 +432,55 @@
       z-index: 0;
     }
 
+    @keyframes phoneFloat {
+      0% {
+        translate: 0 0;
+        rotate: 0deg;
+        box-shadow: 0 22px 48px rgba(9, 30, 66, 0.21);
+      }
+      26% {
+        translate: 1.5px -5.5px;
+        rotate: 0.35deg;
+        box-shadow: 0 27px 54px rgba(9, 30, 66, 0.23);
+      }
+      54% {
+        translate: -1px -9.5px;
+        rotate: -0.5deg;
+        box-shadow: 0 32px 60px rgba(9, 30, 66, 0.25);
+      }
+      79% {
+        translate: -1.5px -3.5px;
+        rotate: -0.18deg;
+        box-shadow: 0 25px 52px rgba(9, 30, 66, 0.22);
+      }
+      100% {
+        translate: 0 0;
+        rotate: 0deg;
+        box-shadow: 0 22px 48px rgba(9, 30, 66, 0.21);
+      }
+    }
+
+    @keyframes phoneEntrance {
+      0% {
+        opacity: 0;
+        translate: 0 28px;
+        scale: 0.965;
+      }
+      100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
     .phone-mockup {
+      --tilt-rx: 0deg;
+      --tilt-ry: 0deg;
+      --tilt-lift: 0px;
+      --tilt-scale: 1;
+      --glare-x: 50%;
+      --glare-y: 28%;
+      --glare-opacity: 0;
       position: relative;
       z-index: 2;
       width: 100%;
@@ -440,7 +489,54 @@
       border: 7px solid #172B4D;
       border-radius: 34px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(9, 30, 66, 0.22);
+      box-shadow: 0 22px 48px rgba(9, 30, 66, 0.21);
+      transform-style: preserve-3d;
+      will-change: transform, translate, opacity, box-shadow;
+      animation:
+        phoneEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+        phoneFloat 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.85s infinite;
+      transform: perspective(1000px) translateY(var(--tilt-lift)) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(var(--tilt-scale));
+      transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease;
+    }
+
+    .phone-mockup::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 220px at var(--glare-x) var(--glare-y),
+        rgba(255, 255, 255, 0.34),
+        rgba(255, 255, 255, 0.08) 42%,
+        transparent 72%
+      );
+      opacity: var(--glare-opacity);
+      transition: opacity 0.35s ease;
+      z-index: 4;
+    }
+
+    .phone-mockup.is-tilting {
+      border-color: #091E42;
+      box-shadow: 0 34px 66px rgba(9, 30, 66, 0.28),
+        0 0 0 3px rgba(var(--accent-rgb), 0.14);
+    }
+
+    .phone-mockup:hover {
+      border-color: #091E42;
+      box-shadow: 0 36px 70px rgba(9, 30, 66, 0.3),
+        0 0 0 3px rgba(var(--accent-rgb), 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .phone-mockup {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+      .phone-mockup::after {
+        display: none;
+      }
     }
 
     .mockup-status {
@@ -465,6 +561,46 @@
       background-color: var(--accent);
       color: var(--accent-ink);
       padding: 6px 14px 14px;
+    }
+
+    .mockup-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mockup-head-brand {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mockup-online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: rgba(9, 30, 66, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mockup-online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #4ADE80;
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.32);
+      flex-shrink: 0;
     }
 
     .mockup-shop-title {
@@ -1155,7 +1291,7 @@
           <nav class="desktop-nav" aria-label="Navigasi utama">
             <a class="nav-link" href="#fitur">Fitur</a>
             <a class="nav-link" href="#kustomisasi">Kustomisasi</a>
-            <a class="nav-link" href="#generator-preview">Link Prospek</a>
+            <a class="nav-link" href="#generator-preview">Preview Usahamu</a>
             <a class="nav-link" href="#paket">Paket</a>
             <a class="nav-link" href="./bot-wa/index.html">Preview Bot WA</a>
           </nav>
@@ -1178,7 +1314,7 @@
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigasi seluler">
       <a class="nav-link" href="#fitur">Fitur Utama</a>
       <a class="nav-link" href="#kustomisasi">Tema &amp; Uji Foto</a>
-      <a class="nav-link" href="#generator-preview">Generator Link Prospek</a>
+      <a class="nav-link" href="#generator-preview">Buat Link Preview Usahamu</a>
       <a class="nav-link" href="#paket">Daftar Paket Jasa</a>
       <a class="nav-link" href="./katalog-wa/index.html">Demo Katalog 9:16</a>
       <a class="nav-link" href="./rekap-kas/index.html">Demo Rekap Kas</a>
@@ -1203,8 +1339,8 @@
             </p>
 
             <form id="hero-quick-form" class="hero-inline-form">
-              <label for="hero-biz-input" class="sr-only">Nama usaha Anda</label>
-              <input id="hero-biz-input" class="hero-input" type="text" placeholder="Nama usaha Anda, mis. Bakmi Pak Budi">
+              <label for="hero-biz-input" class="sr-only">Nama usahamu</label>
+              <input id="hero-biz-input" class="hero-input" type="text" placeholder="Nama usahamu, mis. Bakmi Pak Budi">
               <button type="submit" class="btn btn-primary">Buat Preview Gratis</button>
             </form>
 
@@ -1235,8 +1371,16 @@
                 <span>5G</span>
               </div>
               <div class="mockup-app-head">
-                <div id="hero-mockup-shop" class="mockup-shop-title">Dapur Nusantara</div>
-                <div class="mockup-shop-sub">Katalog Resmi UMKM • Buka Hari Ini</div>
+                <div class="mockup-head-row">
+                  <div class="mockup-head-brand">
+                    <div id="hero-mockup-shop" class="mockup-shop-title">Dapur Nusantara</div>
+                    <div class="mockup-shop-sub">Katalog Resmi UMKM • Buka Hari Ini</div>
+                  </div>
+                  <span class="mockup-online-badge">
+                    <span class="mockup-online-dot" aria-hidden="true"></span>
+                    <span>Online 24/7</span>
+                  </span>
+                </div>
               </div>
               <div class="mockup-body">
                 <div class="mockup-grid">
@@ -1313,7 +1457,7 @@
 
             <button type="button" class="feature-tab-btn" role="tab" id="ftab-2" aria-selected="false" aria-controls="fpanel-2">
               <span class="feature-tab-title">Checkout Otomatis WhatsApp</span>
-              <span class="feature-tab-desc">Keranjang melayang merangkai daftar barang, varian, alamat kirim, dan total estimasi menjadi pesan rapi siap kirim ke WA penjual.</span>
+              <span class="feature-tab-desc">Keranjang melayang merangkai daftar barang, varian, alamat kirim, dan total estimasi menjadi pesan rapi siap kirim ke WA usahamu.</span>
             </button>
 
             <button type="button" class="feature-tab-btn" role="tab" id="ftab-3" aria-selected="false" aria-controls="fpanel-3">
@@ -1354,7 +1498,7 @@
             <!-- Panel 2 -->
             <div id="fpanel-2" class="stage-panel" role="tabpanel" aria-labelledby="ftab-2" hidden>
               <div class="stage-wa-box">
-                <strong style="font-size:0.9rem;">Contoh Format Pesanan yang Diterima Penjual:</strong>
+                <strong style="font-size:0.9rem;">Contoh Format Pesanan yang Masuk ke WA-mu:</strong>
                 <pre class="stage-wa-pre">Halo *Dapur Nusantara*!
 Saya ingin memesan produk dari Katalog Web:
 
@@ -1424,9 +1568,9 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
     <section id="kustomisasi" class="navy-band">
       <div class="container">
         <div class="navy-head">
-          <h2 class="section-title">Biarkan calon pelanggan merasakan tampilan mereknya sendiri</h2>
+          <h2 class="section-title">Rasakan langsung tampilan merek usahamu sendiri</h2>
           <p>
-            Tidak perlu membayangkan dulu. Calon klien bisa langsung mengganti warna aksen sesuai identitas usaha mereka dan menguji foto produknya sendiri di tempat.
+            Tidak perlu membayangkan dulu. Kamu bisa langsung mengganti warna aksen sesuai identitas usahamu dan menguji foto produkmu sendiri di tempat.
           </p>
         </div>
 
@@ -1488,16 +1632,16 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
     <!-- Section 4: Prospect Link Generator -->
     <section id="generator-preview" class="generator-section">
       <div class="container">
-        <p class="section-eyebrow">Untuk Penawaran ke Klien</p>
-        <h2 class="section-title">Generator Link Preview Prospek</h2>
+        <p class="section-eyebrow">Preview Khusus Usahamu</p>
+        <h2 class="section-title">Coba Tampilkan Nama Usahamu Sendiri</h2>
         <p class="section-sub">
-          Isi nama usaha calon klien dan pilih tema warna awal untuk membuat link demo yang langsung menampilkan identitas usaha mereka di bagian atas halaman.
+          Isi nama usahamu dan pilih tema warna awal untuk membuat link preview yang langsung menampilkan identitas usahamu di bagian atas halaman.
         </p>
 
         <div class="generator-box">
           <div class="form-grid">
             <div class="field">
-              <label for="input-nama">Nama Usaha Prospek</label>
+              <label for="input-nama">Nama Usahamu</label>
               <input id="input-nama" type="text" placeholder="Contoh: Bakmi Jawa Pak Budi">
               <span class="field-hint">Kosongkan untuk memakai nama contoh bawaan.</span>
             </div>
@@ -1566,7 +1710,7 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
         <p class="section-eyebrow">Opsi Pembuatan</p>
         <h2 class="section-title">Paket Pembuatan Siap Pakai</h2>
         <p class="section-sub">
-          Cocok untuk pemilik kuliner, toko lokal, jasa, maupun reseller yang ingin segera memiliki tampilan web rapi tanpa biaya bulanan server yang mahal.
+          Cocok untuk kamu pemilik usaha kuliner, toko lokal, jasa, maupun reseller yang ingin segera punya tampilan web rapi tanpa biaya bulanan server yang mahal.
         </p>
 
         <div class="packages-grid">
@@ -1576,9 +1720,9 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
               <div class="package-price tabular">Rp350.000 - Rp500.000</div>
               <p class="package-meta">Estimasi jadi 1-2 hari kerja. Opsi update menu/promo bulanan mulai Rp75.000/bln.</p>
               <ul class="package-list">
-                <li>Halaman katalog responsif 9:16 disesuaikan logo, foto, dan warna usaha Anda</li>
+                <li>Halaman katalog responsif 9:16 disesuaikan logo, foto, dan warna usahamu</li>
                 <li>Pencarian produk, filter kategori, varian harga, dan keranjang belanja</li>
-                <li>Tombol checkout otomatis menyusun format pesanan ke WhatsApp usaha</li>
+                <li>Tombol checkout otomatis menyusun format pesanan ke WhatsApp usahamu</li>
               </ul>
             </div>
             <div>
@@ -1614,7 +1758,7 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
           <a href="./bot-wa/index.html">Preview Bot WA</a>
           <a href="./katalog-wa/index.html">Katalog 9:16</a>
           <a href="./rekap-kas/index.html">Rekap Kas</a>
-          <a href="#generator-preview">Link Prospek</a>
+          <a href="#generator-preview">Preview Usahamu</a>
           <button type="button" data-open-theme>Ganti Warna Tema</button>
         </div>
       </div>
@@ -1856,6 +2000,107 @@ Bot Admin: Status #ORD-108 diperbarui ke Diproses &amp; pemasukan +Rp134.000 oto
       });
 
       buildLinks();
+
+      // Dynamic cursor-proximity 3D tilt for .phone-mockup
+      var heroSection = document.querySelector('.hero');
+      var phoneEl = document.querySelector('.phone-mockup');
+      var canTilt =
+        heroSection &&
+        phoneEl &&
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canTilt) {
+        var target = { rx: 0, ry: 0, lift: 0, scale: 1, gx: 50, gy: 28, go: 0 };
+        var current = { rx: 0, ry: 0, lift: 0, scale: 1, gx: 50, gy: 28, go: 0 };
+        var rafId = null;
+
+        function tickTilt() {
+          var ease = 0.11;
+          current.rx += (target.rx - current.rx) * ease;
+          current.ry += (target.ry - current.ry) * ease;
+          current.lift += (target.lift - current.lift) * ease;
+          current.scale += (target.scale - current.scale) * ease;
+          current.gx += (target.gx - current.gx) * ease;
+          current.gy += (target.gy - current.gy) * ease;
+          current.go += (target.go - current.go) * ease;
+
+          phoneEl.style.setProperty('--tilt-rx', current.rx.toFixed(2) + 'deg');
+          phoneEl.style.setProperty('--tilt-ry', current.ry.toFixed(2) + 'deg');
+          phoneEl.style.setProperty('--tilt-lift', current.lift.toFixed(2) + 'px');
+          phoneEl.style.setProperty('--tilt-scale', current.scale.toFixed(4));
+          phoneEl.style.setProperty('--glare-x', current.gx.toFixed(1) + '%');
+          phoneEl.style.setProperty('--glare-y', current.gy.toFixed(1) + '%');
+          phoneEl.style.setProperty('--glare-opacity', current.go.toFixed(3));
+
+          var settled =
+            Math.abs(target.rx - current.rx) < 0.03 &&
+            Math.abs(target.ry - current.ry) < 0.03 &&
+            Math.abs(target.lift - current.lift) < 0.05 &&
+            Math.abs(target.scale - current.scale) < 0.0005 &&
+            Math.abs(target.go - current.go) < 0.005;
+
+          if (settled) {
+            rafId = null;
+          } else {
+            rafId = window.requestAnimationFrame(tickTilt);
+          }
+        }
+
+        function startTiltLoop() {
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(tickTilt);
+          }
+        }
+
+        heroSection.addEventListener('pointermove', function (e) {
+          var rect = phoneEl.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var dx = e.clientX - cx;
+          var dy = e.clientY - cy;
+          var dist = Math.hypot(dx, dy);
+          var maxRadius = Math.max(rect.width, rect.height) * 1.15;
+
+          if (dist < maxRadius) {
+            var strength = Math.pow(1 - dist / maxRadius, 0.7);
+            var nx = Math.max(-1, Math.min(1, dx / (rect.width * 0.7)));
+            var ny = Math.max(-1, Math.min(1, dy / (rect.height * 0.7)));
+
+            target.ry = nx * 11 * strength;
+            target.rx = -ny * 8.5 * strength;
+            target.lift = -7 * strength;
+            target.scale = 1 + 0.026 * strength;
+            target.gx = 50 + nx * 38;
+            target.gy = 50 + ny * 38;
+            target.go = 0.85 * strength;
+            phoneEl.classList.add('is-tilting');
+          } else {
+            target.rx = 0;
+            target.ry = 0;
+            target.lift = 0;
+            target.scale = 1;
+            target.gx = 50;
+            target.gy = 28;
+            target.go = 0;
+            phoneEl.classList.remove('is-tilting');
+          }
+          startTiltLoop();
+        });
+
+        heroSection.addEventListener('pointerleave', function () {
+          target.rx = 0;
+          target.ry = 0;
+          target.lift = 0;
+          target.scale = 1;
+          target.gx = 50;
+          target.gy = 28;
+          target.go = 0;
+          phoneEl.classList.remove('is-tilting');
+          startTiltLoop();
+        });
+      }
     })();
   </script>
 </body>

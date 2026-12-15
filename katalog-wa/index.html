@@ -1715,12 +1715,12 @@
 
         <h2 class="guide-title">Pratinjau Katalog 9:16</h2>
         <p id="desktop-prospect-note" class="guide-desc">
-          Tampilan didesain khusus untuk dibuka calon pembeli lewat link WhatsApp atau bio media sosial.
+          Tampilan didesain khusus agar pelangganmu nyaman melihat produk lewat link WhatsApp atau bio media sosial.
         </p>
 
         <div class="guide-card">
           <p class="guide-card-title">1. Sesuaikan Warna Merek</p>
-          <p>Ubah warna aksen sesuai identitas usaha Anda. Warna aktif: <strong data-theme-active-name>Terakota Nusantara</strong>.</p>
+          <p>Ubah warna aksen sesuai identitas usahamu. Warna aktif: <strong data-theme-active-name>Terakota Nusantara</strong>.</p>
         </div>
 
         <div class="guide-card">
@@ -1847,7 +1847,7 @@
             <div class="photo-tip-box">
               <div class="photo-tip-text">
                 <svg class="photo-tip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                <span>Ketuk <strong>Ganti Foto</strong> di produk untuk coba pakai foto produk Anda sendiri (hilang saat refresh).</span>
+                <span>Ketuk <strong>Ganti Foto</strong> di produk untuk coba pakai foto produkmu sendiri (hilang saat refresh).</span>
               </div>
             </div>
 
@@ -2056,7 +2056,7 @@
 
             <div class="photo-replace-panel">
               <span style="font-size:0.8125rem;font-weight:700;">Uji Coba Logo Toko Sendiri (Sementara)</span>
-              <span style="font-size:0.76rem;color:var(--text-muted);">Ganti logo di pojok kiri atas dengan gambar merek Anda. Otomatis kembali saat refresh.</span>
+              <span style="font-size:0.76rem;color:var(--text-muted);">Ganti logo di pojok kiri atas dengan gambar merekmu. Otomatis kembali saat refresh.</span>
               <div class="photo-replace-actions">
                 <button type="button" id="btn-upload-logo" class="btn-soft">Pilih Logo Toko</button>
                 <button type="button" id="btn-reset-logo" class="btn-soft" hidden>Reset Logo</button>
@@ -2099,7 +2099,7 @@
 
       if (customName || isCustomWa) {
         document.getElementById('desktop-prospect-note').textContent =
-          'Mode Preview Prospek aktif untuk "' + shopName + '"' + (isCustomWa ? ' dengan tujuan WA +' + targetWa + '.' : '.');
+          'Mode Preview Usahamu aktif untuk "' + shopName + '"' + (isCustomWa ? ' dengan tujuan WA +' + targetWa + '.' : '.');
       }
 
       var CATEGORIES = [
@@ -2518,7 +2518,7 @@
                   '<img class="product-img" src="' + photoUrl + '" alt="' + escapeHtml(isCustom ? ('Foto uji coba untuk ' + p.name) : p.alt) + '" width="300" height="240" ' + loadingAttr + '>' +
                 '</button>' +
                 '<span class="badge-promo">' + escapeHtml(isOutOfStock ? 'Habis' : p.badge) + '</span>' +
-                (isCustom ? '<span class="badge-custom-photo">Foto Anda</span>' : '') +
+                (isCustom ? '<span class="badge-custom-photo">Fotomu</span>' : '') +
                 '<button type="button" class="btn-swap-photo" data-swap-photo="' + p.id + '" aria-label="Ganti foto ' + escapeHtml(p.name) + ' sementara">' +
                   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>' +
                   '<span>' + (isCustom ? 'Ubah' : 'Ganti Foto') + '</span>' +
@@ -2554,7 +2554,7 @@
         content.innerHTML =
           '<img class="modal-hero-photo" src="' + photoUrl + '" alt="' + escapeHtml(product.alt) + '" width="480" height="300">' +
           '<div class="photo-replace-panel">' +
-            '<span style="font-size:0.8125rem;font-weight:700;">' + (isCustom ? 'Sedang memakai foto Anda (sementara)' : 'Uji coba dengan foto produk Anda sendiri') + '</span>' +
+            '<span style="font-size:0.8125rem;font-weight:700;">' + (isCustom ? 'Sedang memakai fotomu (sementara)' : 'Uji coba dengan foto produkmu sendiri') + '</span>' +
             '<div class="photo-replace-actions">' +
               '<button type="button" class="btn-soft" id="btn-modal-swap-photo" data-swap-photo="' + product.id + '">' +
                 '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>' +

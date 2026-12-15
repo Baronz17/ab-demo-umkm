@@ -390,7 +390,7 @@
         '<div class="ab-theme-head">' +
           '<div>' +
             '<h2 id="ab-theme-modal-title" class="ab-theme-title">Sesuaikan Warna &amp; Tema Usaha</h2>' +
-            '<p class="ab-theme-sub">Coba cocokkan tampilan demo ini dengan warna identitas usaha Anda.</p>' +
+            '<p class="ab-theme-sub">Coba cocokkan tampilan demo ini dengan warna identitas usahamu.</p>' +
           '</div>' +
           '<button type="button" class="ab-theme-close" id="ab-theme-close-x" aria-label="Tutup pengaturan tema">Tutup</button>' +
         '</div>' +
