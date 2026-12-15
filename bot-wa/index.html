@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id" data-default-theme="biru" data-surface-style="cool">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bot Asisten WhatsApp AI &amp; Google Sheets | AB Demo UMKM</title>
+  <meta name="description" content="Pusat kendali Bot Asisten WhatsApp AI untuk Pelanggan &amp; Admin UMKM, terintegrasi otomatis dengan Katalog Produk, Rekap Kas, Webhook WhatsApp, dan Google Spreadsheets.">
+  <meta property="og:title" content="Bot Asisten WhatsApp AI &amp; Google Sheets | AB Demo UMKM">
+  <meta property="og:description" content="Pusat kendali Bot Asisten WhatsApp AI untuk Pelanggan &amp; Admin UMKM, terintegrasi otomatis dengan Katalog Produk, Rekap Kas, Webhook WhatsApp, dan Google Spreadsheets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="../theme-engine.js" defer></script>
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --surface-alt: #EBECF0;
+      --text: #091E42;
+      --text-muted: #42526E;
+      --border: #DFE1E6;
+      --focus: #091E42;
+      --accent: #0052CC;
+      --accent-hover: #0747A6;
+      --accent-soft: #E9F2FF;
+      --accent-ink: #FFFFFF;
+      --accent-text: #0052CC;
+      --accent-rgb: 0, 82, 204;
+      --navy-band: #091E42;
+      --navy-card: #172B4D;
+      --wa: #15803D;
+      --wa-hover: #116630;
+      --ok: #15803D;
+      --warn: #B45309;
+      --danger: #B91C1C;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme-mode="dark"] {
+      --navy-band: #0B1220;
+      --navy-card: #152036;
+      --ok: #4ADE80;
+      --warn: #FBBF24;
+      --danger: #F87171;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a, button, input, select, textarea { touch-action: manipulation; }
+    button, select { cursor: pointer; font-family: inherit; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .tabular {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* 3-Zone Top Bar Contract */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+    .top-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .top-nav a:hover { color: var(--text); }
+    .top-nav a.is-current {
+      color: var(--accent-text);
+      border-bottom-color: var(--accent);
+    }
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-theme:hover { border-color: var(--accent); }
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .top-nav { display: flex; }
+    }
+
+    /* Auth Gate & Loading Screens */
+    .center-gate {
+      min-height: calc(100dvh - 61px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .connect-card {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .connect-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .connect-card h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .connect-card p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .connect-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+    .connect-list li {
+      color: var(--text);
+    }
+    .connect-list strong { font-weight: 700; }
+    .auth-notice {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Official Styled Sign in with Google Button */
+    .gsi-material-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      border: 1px solid #747775;
+      border-radius: 8px;
+      color: #1F1F1F;
+      font-family: 'Plus Jakarta Sans', Roboto, arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 18px;
+      width: 100%;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gsi-material-button:hover {
+      background-color: #F8FAFC;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+    .gsi-material-button-content-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gsi-material-button-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Workspace Shell (Sidebar + Main) */
+    .workspace-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100dvh - 61px);
+    }
+    .sidebar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sidebar-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sidebar-nav::-webkit-scrollbar { display: none; }
+    .side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .side-btn:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+    .side-btn.is-active {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+    .side-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .sidebar-footer {
+      display: none;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .sidebar-email {
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 960px) {
+      .workspace-shell { grid-template-columns: 248px minmax(0, 1fr); }
+      .sidebar {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        padding: 20px 14px;
+      }
+      .sidebar-nav { flex-direction: column; overflow: visible; }
+      .side-btn { width: 100%; }
+      .sidebar-footer { display: block; }
+    }
+
+    .main-viewport {
+      padding: 20px;
+      min-width: 0;
+    }
+    @media (min-width: 960px) {
+      .main-viewport { padding: 24px 28px; }
+    }
+
+    .view-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .view-head h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .view-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-sm { min-height: 34px; padding: 0 11px; font-size: 0.78rem; }
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-wa {
+      background-color: var(--wa);
+      color: #FFFFFF;
+    }
+    .btn-wa:hover { background-color: var(--wa-hover); }
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+    .btn-ghost {
+      background-color: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background-color: var(--surface-alt); }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Flat Single-Elevation Panels */
+    .panel-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    /* Dual Chat Simulator */
+    .mobile-chat-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      background-color: var(--surface-alt);
+      border-radius: var(--radius-sm);
+    }
+    .mobile-chat-switch button {
+      min-height: 38px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .mobile-chat-switch button[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .chat-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .mobile-hidden { display: none; }
+    @media (min-width: 1080px) {
+      .mobile-chat-switch { display: none; }
+      .chat-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mobile-hidden { display: flex !important; }
+    }
+
+    .chat-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+      overflow: hidden;
+    }
+    .chat-pane-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-pane-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-pane-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .chat-pane-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .sim-profile-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sim-profile-row input {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--bg);
+    }
+    .chat-empty {
+      margin: auto;
+      max-width: 340px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .chat-msg {
+      display: flex;
+      animation: msgFade 0.18s ease both;
+    }
+    @keyframes msgFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-msg.is-user { justify-content: flex-end; }
+    .chat-msg.is-bot, .chat-msg.is-system { justify-content: flex-start; }
+    .chat-bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+    .chat-msg.is-user .chat-bubble {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .chat-msg.is-system .chat-bubble {
+      background-color: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .chat-action-note {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
+    .chat-time {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      opacity: 0.72;
+      text-align: right;
+    }
+    .chat-typing {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      scrollbar-width: none;
+    }
+    .quick-prompts::-webkit-scrollbar { display: none; }
+    .prompt-btn {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prompt-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .chat-composer {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    /* Deep Navy Cashflow Summary */
+    .navy-summary {
+      background-color: var(--navy-band);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .navy-summary { grid-template-columns: 1.3fr 1fr 1fr; align-items: center; }
+    }
+    .navy-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+    .navy-net-value {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .navy-net-pos { color: #86EFAC; }
+    .navy-net-neg { color: #FCA5A5; }
+    .navy-sub { font-size: 0.8rem; color: #CBD5E1; margin-top: 4px; }
+    .navy-metric-val { font-size: 1.25rem; font-weight: 700; }
+
+    @keyframes summaryTotalFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .summary-total-fade {
+      animation: summaryTotalFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+
+    /* Filters, Notifications & Data Tables */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .seg-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--surface-alt);
+      border-radius: var(--radius-sm);
+    }
+    .seg-filters button {
+      min-height: 34px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .seg-filters button[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .notif-list {
+      display: grid;
+      gap: 8px;
+    }
+    .notif-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+    }
+    .notif-item.is-unread {
+      background-color: var(--accent-soft);
+      border-color: rgba(var(--accent-rgb), 0.35);
+    }
+    .notif-title { font-weight: 700; font-size: 0.88rem; }
+    .notif-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .notif-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .table-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:hover { background-color: var(--bg); }
+    .data-table .num-col { text-align: right; white-space: nowrap; }
+    .data-table .actions-col { text-align: right; white-space: nowrap; }
+    .cell-main { font-weight: 600; color: var(--text); }
+    .cell-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .mono-strong { font-weight: 700; }
+    .table-empty { text-align: center; padding: 26px 12px !important; color: var(--text-muted); }
+    .empty-block { font-size: 0.85rem; color: var(--text-muted); padding: 14px 0; }
+
+    .status-text { font-weight: 700; font-size: 0.8rem; }
+    .st-ok { color: var(--ok); }
+    .st-warn { color: var(--warn); }
+    .st-danger { color: var(--danger); }
+    .muted-text { color: var(--text-muted); font-size: 0.78rem; }
+
+    .inline-num {
+      width: 112px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--bg);
+      color: var(--text);
+      text-align: right;
+      font-size: 0.82rem;
+    }
+    .inline-stock { width: 74px; }
+
+    .form-grid-inline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 960px) {
+      .two-col-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .log-list { display: grid; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .log-row {
+      display: flex;
+      gap: 10px;
+      font-size: 0.8rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .wh-event-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .wh-event-head {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 30, 66, 0.56);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; }
+    .modal-card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-hit-area { position: absolute; inset: 0; z-index: 1; }
+
+    /* Toast */
+    .app-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy-band);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .app-toast.show { opacity: 1; transform: translateY(0); }
+    .app-toast.is-error { background-color: var(--danger); }
+  </style>
+</head>
+<body>
+  <!-- Clean 3-Zone Top Bar -->
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="../index.html">AB Demo UMKM</a>
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <a href="../index.html">Beranda</a>
+        <a href="../katalog-wa/index.html">Katalog 9:16</a>
+        <a href="../rekap-kas/index.html">Rekap Kas</a>
+        <a href="./index.html" class="is-current">Bot WA AI</a>
+      </nav>
+      <button type="button" class="btn-theme" data-open-theme>
+        <span class="swatch-dot" data-theme-swatch-dot></span>
+        <span>Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Checking Auth -->
+  <main id="auth-loading" class="center-gate">
+    <p class="muted-text">Memeriksa sesi akun Google &amp; database cloud...</p>
+  </main>
+
+  <!-- Loading Workspace Data -->
+  <main id="workspace-loading" class="center-gate" hidden>
+    <p class="muted-text">Memuat katalog, antrean pesanan, transaksi kas, dan riwayat chat...</p>
+  </main>
+
+  <!-- Signed-Out Connect Screen (Real Google Sign-In Gate) -->
+  <main id="auth-screen" class="center-gate" hidden>
+    <div class="connect-card">
+      <div class="connect-kicker">Bot Asisten WhatsApp AI · Google Sheets · Cloud Sync</div>
+      <h1>Hubungkan Pusat Kendali Bot WhatsApp UMKM</h1>
+      <p>Masuk dengan akun Google Anda untuk mengaktifkan asisten WhatsApp AI dua peran (Pelanggan &amp; Admin), penyimpanan data cloud permanen, serta sinkronisasi otomatis ke Google Spreadsheets.</p>
+      <ul class="connect-list">
+        <li><strong>Bot Pelanggan (CS Ramah):</strong> Menjawab chat selayaknya manusia dan otomatis mencatat order ke Google Sheets berstatus <em>Menunggu</em>.</li>
+        <li><strong>Bot Admin &amp; Notifikasi:</strong> Terima notifikasi order instan, setujui pesanan agar otomatis masuk ke Rekap Kas, kelola transaksi, cek omzet, dan ubah stok/harga katalog.</li>
+        <li><strong>Webhook WhatsApp Siap Pakai:</strong> Endpoint siap dihubungkan ke Meta WhatsApp Cloud API atau gateway pihak ketiga.</li>
+      </ul>
+      <button type="button" id="btn-google-signin" class="gsi-material-button">
+        <div class="gsi-material-button-content-wrapper">
+          <div class="gsi-material-button-icon">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+              <path fill="none" d="M0 0h48v48H0z"></path>
+            </svg>
+          </div>
+          <span>Sign in with Google</span>
+        </div>
+      </button>
+      <p id="auth-notice" class="auth-notice" hidden></p>
+    </div>
+  </main>
+
+  <!-- Authenticated Workspace Shell -->
+  <div id="workspace-shell" class="workspace-shell" hidden>
+    <aside class="sidebar" aria-label="Menu ruang kerja Bot WA">
+      <nav class="sidebar-nav">
+        <button type="button" class="side-btn is-active" data-view-btn="simulator" aria-current="page">
+          <span>Simulator Chat WA</span>
+          <span class="side-meta">AI 2 Peran</span>
+        </button>
+        <button type="button" class="side-btn" data-view-btn="orders">
+          <span>Order &amp; Notifikasi</span>
+          <span id="nav-pending-count" class="side-meta tabular">0</span>
+        </button>
+        <button type="button" class="side-btn" data-view-btn="finance">
+          <span>Kas &amp; Katalog</span>
+          <span class="side-meta">CRUD</span>
+        </button>
+        <button type="button" class="side-btn" data-view-btn="integrations">
+          <span>Sheets &amp; Webhook</span>
+          <span class="side-meta">Sync</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="sidebar-user-email" class="sidebar-email"></div>
+        <button type="button" id="btn-signout" class="btn btn-ghost btn-sm" style="width:100%;">Keluar Akun</button>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <!-- VIEW 1: DUAL CHAT SIMULATOR -->
+      <section data-view-panel="simulator">
+        <div class="view-head">
+          <div>
+            <h1>Simulator Chat WhatsApp AI (Pelanggan &amp; Admin)</h1>
+            <p class="view-sub">Uji balasan CS pelanggan yang ramah dan perintah kendali Admin secara berdampingan. Order terkonfirmasi otomatis masuk Google Sheets (Menunggu) &amp; mengirim notifikasi ke Admin.</p>
+          </div>
+          <div id="notif-unread-summary" class="muted-text tabular">0 order menunggu persetujuan</div>
+        </div>
+
+        <div class="mobile-chat-switch" role="group" aria-label="Pilih ruang chat">
+          <button type="button" data-mobile-chat="client" aria-pressed="true">Chat Pelanggan</button>
+          <button type="button" data-mobile-chat="admin" aria-pressed="false">Chat Admin</button>
+        </div>
+
+        <div class="chat-split">
+          <!-- Client CS Chat Pane -->
+          <div id="pane-client-chat" class="chat-pane">
+            <div class="chat-pane-head">
+              <div class="chat-pane-title-row">
+                <span class="chat-pane-title">Chat Pelanggan (CS Ramah UMKM)</span>
+                <span class="chat-pane-role">Auto-Order → Menunggu</span>
+              </div>
+              <div class="sim-profile-row">
+                <input id="sim-client-name" class="field-input" type="text" value="Budi Santoso" placeholder="Nama pelanggan" aria-label="Nama simulasi pelanggan">
+                <input id="sim-client-phone" class="field-input tabular" type="text" value="6281200001122" placeholder="No WA pelanggan" aria-label="Nomor WA simulasi pelanggan">
+              </div>
+            </div>
+            <div id="client-chat-stream" class="chat-stream"></div>
+            <div class="quick-prompts" aria-label="Contoh chat pelanggan">
+              <button type="button" class="prompt-btn" data-client-prompt="Halo kak, Kopi Robusta Temanggung masih ready stok nggak? Harganya berapa ya?">Tanya stok kopi</button>
+              <button type="button" class="prompt-btn" data-client-prompt="Kak aku fix pesan 2 Kopi Robusta bubuk halus sama 1 Sambal Roa pedas sedang ya. Atas nama Budi, kirim kurir lokal ke Jl. Kaliurang KM 6, bayar pakai QRIS.">Konfirmasi order langsung</button>
+              <button type="button" class="prompt-btn" data-client-prompt="Ada rekomendasi camilan gurih buat oleh-oleh keluarga kak?">Minta rekomendasi</button>
+            </div>
+            <form id="client-chat-form" class="chat-composer">
+              <input id="client-chat-input" class="field-input" type="text" placeholder="Ketik pesan sebagai pelanggan..." autocomplete="off">
+              <button type="submit" id="btn-send-client" class="btn btn-wa">Kirim</button>
+            </form>
+          </div>
+
+          <!-- Admin Control Chat Pane -->
+          <div id="pane-admin-chat" class="chat-pane mobile-hidden">
+            <div class="chat-pane-head">
+              <div class="chat-pane-title-row">
+                <span class="chat-pane-title">Chat Admin (Kendali &amp; Notifikasi)</span>
+                <span class="chat-pane-role">Order · Kas · Omzet · Katalog</span>
+              </div>
+              <div class="cell-sub">Terima notifikasi pesanan baru dan kendalikan seluruh data toko lewat perintah chat natural.</div>
+            </div>
+            <div id="admin-chat-stream" class="chat-stream"></div>
+            <div class="quick-prompts" aria-label="Contoh perintah admin">
+              <button type="button" class="prompt-btn" data-admin-prompt="Berapa ringkasan omzet, saldo bersih, dan jumlah order menunggu saat ini?">Cek omzet &amp; saldo</button>
+              <button type="button" class="prompt-btn" data-admin-prompt="Setujui order terbaru yang menunggu dan tandai lunas ya">Setujui order terbaru</button>
+              <button type="button" class="prompt-btn" data-admin-prompt="Catat pengeluaran beli kemasan pouch 75000 pakai Tunai hari ini">Catat pengeluaran</button>
+              <button type="button" class="prompt-btn" data-admin-prompt="Ubah harga Kopi Robusta jadi 52000 dan stok jadi 30">Update stok &amp; harga</button>
+            </div>
+            <form id="admin-chat-form" class="chat-composer">
+              <input id="admin-chat-input" class="field-input" type="text" placeholder="Ketik perintah sebagai Admin..." autocomplete="off">
+              <button type="submit" id="btn-send-admin" class="btn btn-primary">Kirim</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ORDERS & NOTIFICATIONS -->
+      <section data-view-panel="orders" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Antrean Order &amp; Notifikasi Admin</h1>
+            <p class="view-sub">Setiap order terkonfirmasi pelanggan masuk ke Google Sheets dengan status Menunggu. Setujui di sini agar otomatis tercatat sebagai pemasukan kas dan mengurangi stok.</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h2>Notifikasi Pesanan Masuk</h2>
+          <div id="notif-feed" class="notif-list"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="toolbar-row">
+            <div id="order-status-filters" class="seg-filters" role="group" aria-label="Filter status pesanan">
+              <button type="button" data-order-status="Semua" aria-pressed="true">Semua</button>
+              <button type="button" data-order-status="Menunggu" aria-pressed="false">Menunggu</button>
+              <button type="button" data-order-status="Disetujui" aria-pressed="false">Disetujui</button>
+              <button type="button" data-order-status="Selesai" aria-pressed="false">Selesai</button>
+              <button type="button" data-order-status="Dibatalkan" aria-pressed="false">Dibatalkan</button>
+            </div>
+            <input id="order-search-input" class="field-input" type="search" placeholder="Cari kode order, pelanggan, produk..." style="max-width:280px;">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode &amp; Sync</th>
+                  <th>Pelanggan</th>
+                  <th>Rincian Pesanan</th>
+                  <th class="num-col">Total &amp; Bayar</th>
+                  <th>Status</th>
+                  <th class="actions-col">Aksi Admin</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CASHBOOK & CATALOG CONTROL -->
+      <section data-view-panel="finance" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Kontrol Transaksi Kas &amp; Katalog Produk</h1>
+            <p class="view-sub">Kelola pembukuan kas serta harga dan stok produk katalog. Perubahan langsung tersinkronisasi ke Bot Pelanggan, Katalog 9:16, dan Rekap Kas.</p>
+          </div>
+        </div>
+
+        <div class="navy-summary" aria-label="Ringkasan arus kas">
+          <div>
+            <span class="navy-label">Saldo Bersih</span>
+            <div id="hub-sum-net" class="navy-net-value tabular navy-net-pos">Rp0</div>
+            <div id="hub-tx-count" class="navy-sub">0 transaksi tercatat</div>
+          </div>
+          <div>
+            <span class="navy-label">Total Pemasukan</span>
+            <div id="hub-sum-income" class="navy-metric-val tabular" style="color:#86EFAC;">+Rp0</div>
+          </div>
+          <div>
+            <span class="navy-label">Total Pengeluaran</span>
+            <div id="hub-sum-expense" class="navy-metric-val tabular" style="color:#FCA5A5;">-Rp0</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h2 id="tx-form-title">Catat Transaksi Kas</h2>
+          <form id="hub-tx-form" class="form-grid-inline">
+            <div>
+              <label for="hub-tx-type" class="field-label">Jenis</label>
+              <select id="hub-tx-type" class="field-select">
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+            </div>
+            <div>
+              <label for="hub-tx-amount" class="field-label">Nominal (Rp)</label>
+              <input id="hub-tx-amount" class="field-input tabular" type="number" min="1" placeholder="50000" required>
+            </div>
+            <div>
+              <label for="hub-tx-category" class="field-label">Kategori</label>
+              <input id="hub-tx-category" class="field-input" type="text" value="Penjualan" placeholder="Penjualan / Bahan Baku">
+            </div>
+            <div>
+              <label for="hub-tx-method" class="field-label">Metode</label>
+              <select id="hub-tx-method" class="field-select">
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="Tunai">Tunai</option>
+                <option value="COD">COD</option>
+              </select>
+            </div>
+            <div>
+              <label for="hub-tx-date" class="field-label">Tanggal</label>
+              <input id="hub-tx-date" class="field-input tabular" type="date">
+            </div>
+            <div>
+              <label for="hub-tx-note" class="field-label">Catatan</label>
+              <input id="hub-tx-note" class="field-input" type="text" placeholder="Keterangan singkat">
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="submit" class="btn btn-primary">Simpan</button>
+              <button type="button" id="btn-cancel-tx-edit" class="btn btn-ghost" hidden>Batal</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Jenis</th>
+                  <th class="num-col">Nominal</th>
+                  <th class="actions-col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h2>Kelola Stok &amp; Harga Produk Katalog</h2>
+          <p class="view-sub" style="margin-bottom:12px;">Perubahan harga dan stok di sini langsung dipakai oleh Bot Pelanggan dan halaman Katalog 9:16.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th class="num-col">Harga (Rp)</th>
+                  <th class="num-col">Stok (pcs)</th>
+                  <th class="actions-col">Simpan</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: GOOGLE SHEETS & WHATSAPP WEBHOOK -->
+      <section data-view-panel="integrations" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Google Spreadsheets &amp; Webhook WhatsApp</h1>
+            <p class="view-sub">Hubungkan spreadsheet otomatis 3 tab (Pesanan, Transaksi_Kas, Produk_Katalog) dan siapkan koneksi ke WhatsApp Cloud API atau gateway eksternal.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Google Sheets Card -->
+          <div class="panel-box">
+            <h2>Integrasi Google Spreadsheets</h2>
+            <p id="sheets-auth-state" class="view-sub" style="margin-bottom:14px;"></p>
+
+            <div style="margin-bottom:14px;">
+              <button type="button" id="btn-reauth-sheets" class="btn btn-primary" hidden>Hubungkan Ulang Google Sheets</button>
+            </div>
+
+            <div id="sheets-unlinked-box">
+              <div style="display:grid;gap:12px;">
+                <button type="button" id="btn-create-sheet" class="btn btn-wa">Buat Spreadsheet UMKM Otomatis (3 Tab)</button>
+                <div class="cell-sub" style="text-align:center;">atau tautkan spreadsheet yang sudah ada</div>
+                <div style="display:flex;gap:8px;">
+                  <input id="input-sheet-id" class="field-input" type="text" placeholder="Tempel URL atau Spreadsheet ID...">
+                  <button type="button" id="btn-connect-sheet" class="btn btn-ghost">Hubungkan</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sheets-linked-box" hidden>
+              <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);margin-bottom:12px;">
+                <div id="linked-sheet-title" class="cell-main"></div>
+                <div class="cell-sub tabular">ID: <span id="linked-sheet-id"></span></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                <a id="linked-sheet-open" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Buka di Google Sheets</a>
+                <button type="button" id="btn-sync-all-sheets" class="btn btn-ghost btn-sm">Sinkronisasi Penuh (3 Tab)</button>
+                <button type="button" id="btn-unlink-sheet" class="btn btn-ghost btn-sm st-danger">Putuskan Tautan</button>
+              </div>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;margin:14px 0;">
+              <input id="toggle-auto-sync" type="checkbox" checked>
+              <span>Otomatis kirim order (status Menunggu) &amp; transaksi baru ke Google Sheets</span>
+            </label>
+
+            <h3 style="margin:16px 0 8px;font-size:0.86rem;font-weight:700;">Log Sinkronisasi</h3>
+            <div id="sheets-sync-log" class="log-list"></div>
+          </div>
+
+          <!-- WhatsApp Webhook Card -->
+          <div class="panel-box">
+            <h2>Webhook WhatsApp Fonnte</h2>
+            <p class="view-sub" style="margin-bottom:14px;">Terhubung langsung dengan gateway Fonnte (POST JSON: sender, message, name, device). Pesan grup (@g.us) diabaikan otomatis, dan nomor yang cocok dengan Nomor WA Admin otomatis masuk Mode Admin.</p>
+
+            <div style="margin-bottom:12px;">
+              <label for="webhook-url-input" class="field-label">URL Webhook Fonnte (POST)</label>
+              <div style="display:flex;gap:8px;">
+                <input id="webhook-url-input" class="field-input tabular" type="text" readonly>
+                <button type="button" id="btn-copy-webhook-url" class="btn btn-ghost">Salin</button>
+              </div>
+            </div>
+
+            <form id="webhook-settings-form" style="display:grid;gap:10px;margin-bottom:18px;">
+              <div class="sim-profile-row">
+                <div>
+                  <label for="setting-shop-name" class="field-label">Nama Toko (Persona Bot)</label>
+                  <input id="setting-shop-name" class="field-input" type="text" value="Dapur Nusantara">
+                </div>
+                <div>
+                  <label for="setting-admin-phone" class="field-label">Nomor WA Admin (628...)</label>
+                  <input id="setting-admin-phone" class="field-input tabular" type="text" value="6281234567890">
+                </div>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Konfigurasi Fonnte</button>
+              </div>
+            </form>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;">
+              <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;">Uji Simulasi Payload Fonnte</h3>
+              <form id="webhook-tester-form" style="display:grid;gap:8px;">
+                <div style="display:grid;grid-template-columns:130px 1fr;gap:8px;">
+                  <select id="wh-test-role" class="field-select" aria-label="Peran pengirim webhook">
+                    <option value="client">Pelanggan</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <input id="wh-test-msg" class="field-input" type="text" placeholder="Contoh: Halo kak, stok wedang uwuh ada?" required>
+                </div>
+                <div>
+                  <button type="submit" id="btn-run-webhook-test" class="btn btn-wa btn-sm">Kirim Simulasi ke Endpoint Webhook</button>
+                </div>
+              </form>
+
+              <h3 style="margin:16px 0 6px;font-size:0.86rem;font-weight:700;">Riwayat Webhook Masuk</h3>
+              <div id="webhook-events-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Explicit Confirmation Modal (Mandatory for Destructive & Sheets Overwrite Ops) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div id="confirm-modal-backdrop" class="modal-hit-area"></div>
+    <div class="modal-card">
+      <h3 id="confirm-modal-title">Konfirmasi Aksi</h3>
+      <p id="confirm-modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-ghost">Batal</button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-primary">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

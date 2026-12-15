@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "UMKM catalog product with live price and stock managed by Admin and queried by Client WA Bot.",
+      "type": "object",
+      "properties": {
+        "catalogId": { "type": "number", "description": "Numeric catalog identifier" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "price": { "type": "number", "description": "Current unit price in IDR" },
+        "originalPrice": { "type": "number", "description": "Optional strikethrough price (0 if none)" },
+        "stock": { "type": "number", "description": "Current available stock" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "spec": { "type": "string", "maxLength": 120 },
+        "variants": { "type": "array", "description": "Bounded list of up to 10 variant labels" },
+        "img": { "type": "string", "maxLength": 240 },
+        "alt": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["catalogId", "name", "category", "price", "stock", "variants", "description", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Confirmed customer WhatsApp order synced to Google Sheets initially as Menunggu until Admin approves.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "items": { "type": "array", "description": "Bounded list of up to 20 ordered item maps" },
+        "totalAmount": { "type": "number" },
+        "shippingMethod": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Menunggu", "Disetujui", "Diproses", "Selesai", "Dibatalkan"] },
+        "paymentStatus": { "type": "string", "enum": ["Belum Bayar", "Lunas"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "sheetRowNumber": { "type": "number" },
+        "syncedToSheet": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["simulator", "webhook", "katalog"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "customerName", "customerPhone", "itemsSummary", "items", "totalAmount", "shippingMethod", "paymentMethod", "status", "paymentStatus", "syncedToSheet", "source", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Micro-business cashbook transaction synced with Rekap Kas and Google Sheets Transaksi_Kas tab.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "sheetRowNumber": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "type", "category", "amount", "method", "note", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Admin order notification alert generated when a customer confirms an order.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "isRead": { "type": "boolean" },
+        "actionStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "title", "summary", "isRead", "actionStatus", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "WhatsApp AI assistant chat message for Client or Admin channel.",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["client", "admin"] },
+        "sender": { "type": "string", "enum": ["user", "bot", "system"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "actionBadge": { "type": "string", "maxLength": 160 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "sender", "text", "ownerId", "createdAt"]
+    },
+    "BotSettings": {
+      "title": "BotSettings",
+      "description": "Per-owner WhatsApp bot and Google Sheets synchronization settings.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "adminPhone": { "type": "string", "maxLength": 40 },
+        "spreadsheetId": { "type": "string", "maxLength": 128 },
+        "spreadsheetUrl": { "type": "string", "maxLength": 300 },
+        "spreadsheetTitle": { "type": "string", "maxLength": 160 },
+        "webhookVerifyToken": { "type": "string", "maxLength": 100 },
+        "autoSyncSheets": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "autoSyncSheets", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "UMKM catalog products owned by the signed-in merchant."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII (customerPhone, address), strictly restricted to owner or admin."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Cashbook income and expense transactions synced with Rekap Kas and Google Sheets."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Admin order alerts triggered upon customer order confirmation."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Client and Admin WhatsApp bot conversation history."
+    },
+    "/botSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/BotSettings" },
+      "description": "Merchant WhatsApp bot configuration and linked Google Spreadsheet metadata."
+    }
+  }
+}

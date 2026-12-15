@@ -529,6 +529,22 @@
       letter-spacing: -0.02em;
     }
 
+    @keyframes summaryTotalFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .summary-total-fade {
+      animation: summaryTotalFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+
     .method-chips-row {
       display: flex;
       flex-wrap: wrap;
@@ -1170,6 +1186,7 @@
           <nav class="desktop-nav" aria-label="Navigasi demo">
             <a class="nav-link" href="../index.html">Beranda</a>
             <a class="nav-link" href="../katalog-wa/index.html">Katalog 9:16</a>
+            <a class="nav-link" href="../bot-wa/index.html">Bot WA AI</a>
           </nav>
         </div>
 
@@ -1190,6 +1207,7 @@
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigasi seluler">
       <a class="nav-link" href="../index.html">Beranda Demo</a>
       <a class="nav-link" href="../katalog-wa/index.html">Demo Katalog 9:16</a>
+      <a class="nav-link" href="../bot-wa/index.html">Bot WA AI &amp; Admin Hub</a>
       <button type="button" id="btn-mobile-to-report" class="btn btn-primary">Buka Laporan WA</button>
     </nav>
   </header>
@@ -1487,6 +1505,7 @@
         <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">AB Demo Rekap Order &amp; Kas Mikro</div>
         <div class="footer-links">
           <a href="../index.html">Beranda Demo</a>
+          <a href="../bot-wa/index.html">Bot WA AI</a>
           <a href="../katalog-wa/index.html">Katalog 9:16</a>
           <button type="button" data-open-theme>Ganti Warna Tema</button>
         </div>
@@ -1751,7 +1770,7 @@
           txSuccessEl.classList.remove('visible');
         }, 2500);
 
-        renderAll();
+        renderAll({ animateTotals: true });
       });
 
       var sumPeriodNameEl = document.getElementById('sum-period-name');
@@ -1797,6 +1816,27 @@
         state.search = txSearchEl.value;
         renderList();
       });
+
+      var summaryFadeTimers = new WeakMap();
+
+      function animateSummaryTotals() {
+        var targets = [sumNetEl, sumIncomeEl, sumExpenseEl];
+        targets.forEach(function (el) {
+          if (!el) return;
+          var prevTimer = summaryFadeTimers.get(el);
+          if (prevTimer) {
+            window.clearTimeout(prevTimer);
+          }
+          el.classList.remove('summary-total-fade');
+          void el.offsetWidth;
+          el.classList.add('summary-total-fade');
+          var timer = window.setTimeout(function () {
+            el.classList.remove('summary-total-fade');
+            summaryFadeTimers.delete(el);
+          }, 460);
+          summaryFadeTimers.set(el, timer);
+        });
+      }
 
       function renderSummary() {
         var periodList = filterByPeriod(state.transactions);
@@ -1877,7 +1917,9 @@
           var sign = isIncome ? '+' : '-';
           var amtClass = isIncome ? 'metric-income' : 'metric-expense';
           var isConfirming = state.confirmDeleteId === tx.id;
-          var demoBadge = tx.isDemo ? '<span class="tx-badge-demo">[Contoh]</span>' : '';
+          var demoBadge = tx.isDemo
+            ? '<span class="tx-badge-demo">[Contoh]</span>'
+            : (tx.source === 'bot-wa' ? '<span class="tx-badge-demo">[Bot WA]</span>' : '');
           var dirIcon = isIncome
             ? '<div class="tx-dir-icon tx-dir-in" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>'
             : '<div class="tx-dir-icon tx-dir-out" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>';
@@ -1929,7 +1971,7 @@
         state.transactions = createSeedData();
         state.confirmDeleteId = null;
         saveTransactions(state.transactions);
-        renderAll();
+        renderAll({ animateTotals: true });
       }
 
       document.getElementById('btn-seed-demo').addEventListener('click', seedNow);
@@ -2167,15 +2209,63 @@
           .replace(/"/g, '&quot;');
       }
 
-      function renderAll() {
+      function renderAll(options) {
         renderSummary();
+        if (options && options.animateTotals) {
+          animateSummaryTotals();
+        }
         renderList();
         renderReport();
+      }
+
+      function syncBotTransactionsFromServer() {
+        if (typeof window.fetch !== 'function') return;
+        window.fetch('/api/store/transactions', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.transactions) || data.transactions.length === 0) return;
+            var addedCount = 0;
+            data.transactions.forEach(function (remote) {
+              var remoteId = String(remote.id || remote.txId || '');
+              var remoteOrderCode = String(remote.orderCode || '');
+              var exists = state.transactions.some(function (local) {
+                if (remoteId && local.id === remoteId) return true;
+                if (remoteOrderCode && local.orderCode && local.orderCode === remoteOrderCode) return true;
+                return false;
+              });
+              if (!exists && Number(remote.amount) > 0) {
+                state.transactions.unshift({
+                  id: remoteId || ('bot-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+                  orderCode: remoteOrderCode || '',
+                  type: remote.type === 'expense' ? 'expense' : 'income',
+                  amount: Math.round(Number(remote.amount)),
+                  category: String(remote.category || (remote.type === 'expense' ? 'Operasional' : 'Penjualan')),
+                  method: String(remote.method || 'Transfer'),
+                  note: String(remote.note || 'Transaksi Bot WA'),
+                  date: String(remote.date || todayIso()),
+                  isDemo: false,
+                  source: 'bot-wa'
+                });
+                addedCount += 1;
+              }
+            });
+            if (addedCount > 0) {
+              saveTransactions(state.transactions);
+              renderAll({ animateTotals: true });
+            }
+          })
+          .catch(function () {
+            // Silent fallback to localStorage data
+          });
       }
 
       populateCategories();
       calcHpp();
       renderAll();
+      syncBotTransactionsFromServer();
     })();
   </script>
 </body>

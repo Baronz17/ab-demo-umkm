@@ -1,0 +1,307 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedUser() && request.auth.uid == ownerId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'agilbaron59@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Admin roster (read-only for self-check; never client-writable)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Validation Blueprint: Product
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'catalogId', 'name', 'category', 'price', 'stock',
+          'variants', 'description', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'catalogId', 'name', 'category', 'price', 'originalPrice', 'stock',
+          'badge', 'spec', 'variants', 'img', 'alt', 'description',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.catalogId is number && data.catalogId >= 1 && data.catalogId <= 100000 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+        data.price is number && data.price >= 0 && data.price <= 1000000000 &&
+        (!('originalPrice' in data) || (data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 1000000000)) &&
+        data.stock is number && data.stock >= 0 && data.stock <= 1000000 &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() <= 40)) &&
+        (!('spec' in data) || (data.spec is string && data.spec.size() <= 120)) &&
+        data.variants is list && data.variants.size() >= 1 && data.variants.size() <= 10 && data.variants[0] is string &&
+        (!('img' in data) || (data.img is string && data.img.size() <= 240)) &&
+        (!('alt' in data) || (data.alt is string && data.alt.size() <= 200)) &&
+        data.description is string && data.description.size() <= 500 &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Order (Contains PII: customerPhone, address)
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderCode', 'customerName', 'customerPhone', 'itemsSummary', 'items',
+          'totalAmount', 'shippingMethod', 'paymentMethod', 'status',
+          'paymentStatus', 'syncedToSheet', 'source', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderCode', 'customerName', 'customerPhone', 'itemsSummary', 'items',
+          'totalAmount', 'shippingMethod', 'address', 'paymentMethod', 'status',
+          'paymentStatus', 'note', 'sheetRowNumber', 'syncedToSheet', 'source',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.orderCode is string && data.orderCode.size() >= 3 && data.orderCode.size() <= 32 && data.orderCode.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.customerPhone is string && data.customerPhone.size() <= 40 &&
+        data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 600 &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map &&
+        data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 10000000000 &&
+        data.shippingMethod is string && data.shippingMethod.size() >= 1 && data.shippingMethod.size() <= 80 &&
+        (!('address' in data) || (data.address is string && data.address.size() <= 300)) &&
+        data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 80 &&
+        data.status in ['Menunggu', 'Disetujui', 'Diproses', 'Selesai', 'Dibatalkan'] &&
+        data.paymentStatus in ['Belum Bayar', 'Lunas'] &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 300)) &&
+        (!('sheetRowNumber' in data) || (data.sheetRowNumber is number && data.sheetRowNumber >= 0 && data.sheetRowNumber <= 1000000)) &&
+        data.syncedToSheet is bool &&
+        data.source in ['simulator', 'webhook', 'katalog'] &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Transaction
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+          'date', 'type', 'category', 'amount', 'method', 'note', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'date', 'type', 'category', 'amount', 'method', 'note',
+          'orderCode', 'sheetRowNumber', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.type in ['income', 'expense'] &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+        data.amount is number && data.amount > 0 && data.amount <= 10000000000 &&
+        data.method is string && data.method.size() >= 1 && data.method.size() <= 60 &&
+        data.note is string && data.note.size() <= 300 &&
+        (!('orderCode' in data) || (data.orderCode is string && data.orderCode.size() <= 32)) &&
+        (!('sheetRowNumber' in data) || (data.sheetRowNumber is number && data.sheetRowNumber >= 0 && data.sheetRowNumber <= 1000000)) &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Notification
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'orderCode', 'title', 'summary', 'isRead', 'actionStatus', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderCode', 'title', 'summary', 'isRead', 'actionStatus', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.orderCode is string && data.orderCode.size() >= 3 && data.orderCode.size() <= 32 && data.orderCode.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+        data.isRead is bool &&
+        data.actionStatus in ['pending', 'approved', 'rejected'] &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: ChatMessage
+    function isValidChatMessage(data) {
+      return data.keys().hasAll([
+          'channel', 'sender', 'text', 'ownerId', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'channel', 'sender', 'text', 'actionBadge', 'ownerId', 'createdAt'
+        ]) &&
+        data.channel in ['client', 'admin'] &&
+        data.sender in ['user', 'bot', 'system'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+        (!('actionBadge' in data) || (data.actionBadge is string && data.actionBadge.size() <= 160)) &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: BotSettings
+    function isValidBotSettings(data) {
+      return data.keys().hasAll([
+          'shopName', 'autoSyncSheets', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'shopName', 'adminPhone', 'spreadsheetId', 'spreadsheetUrl',
+          'spreadsheetTitle', 'webhookVerifyToken', 'autoSyncSheets',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.shopName is string && data.shopName.size() >= 1 && data.shopName.size() <= 100 &&
+        (!('adminPhone' in data) || (data.adminPhone is string && data.adminPhone.size() <= 40)) &&
+        (!('spreadsheetId' in data) || (data.spreadsheetId is string && data.spreadsheetId.size() <= 128)) &&
+        (!('spreadsheetUrl' in data) || (data.spreadsheetUrl is string && data.spreadsheetUrl.size() <= 300)) &&
+        (!('spreadsheetTitle' in data) || (data.spreadsheetTitle is string && data.spreadsheetTitle.size() <= 160)) &&
+        (!('webhookVerifyToken' in data) || (data.webhookVerifyToken is string && data.webhookVerifyToken.size() <= 100)) &&
+        data.autoSyncSheets is bool &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Collection: products
+    match /products/{productId} {
+      allow get: if isVerifiedUser() && isValidId(productId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'price', 'originalPrice', 'stock', 'badge', 'spec', 'variants', 'img', 'alt', 'description', 'updatedAt'
+          ]))
+        );
+      allow delete: if isVerifiedUser() && isValidId(productId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // Collection: orders (strict PII isolation + terminal state lock)
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser() && isValidId(orderId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(orderId) && isValidOrder(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'Menunggu' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(orderId) && isValidOrder(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().orderCode == existing().orderCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) &&
+            existing().status != 'Dibatalkan' &&
+            existing().status != 'Selesai' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'paymentStatus', 'paymentMethod', 'note', 'sheetRowNumber', 'syncedToSheet', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(orderId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // Collection: transactions
+    match /transactions/{transactionId} {
+      allow get: if isVerifiedUser() && isValidId(transactionId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(transactionId) && isValidTransaction(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(transactionId) && isValidTransaction(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'date', 'type', 'category', 'amount', 'method', 'note', 'orderCode', 'sheetRowNumber', 'updatedAt'
+          ]))
+        );
+      allow delete: if isVerifiedUser() && isValidId(transactionId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // Collection: notifications
+    match /notifications/{notificationId} {
+      allow get: if isVerifiedUser() && isValidId(notificationId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(notificationId) && isValidNotification(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(notificationId) && isValidNotification(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().orderCode == existing().orderCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'isRead', 'actionStatus', 'updatedAt'
+          ]))
+        );
+      allow delete: if isVerifiedUser() && isValidId(notificationId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // Collection: chatMessages (immutable log; create/read/delete by owner)
+    match /chatMessages/{messageId} {
+      allow get: if isVerifiedUser() && isValidId(messageId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(messageId) && isValidChatMessage(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(messageId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // Collection: botSettings
+    match /botSettings/{settingsId} {
+      allow get: if isVerifiedUser() && isValidId(settingsId) && (settingsId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(settingsId) && settingsId == request.auth.uid &&
+        isValidBotSettings(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(settingsId) && isValidBotSettings(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'shopName', 'adminPhone', 'spreadsheetId', 'spreadsheetUrl',
+            'spreadsheetTitle', 'webhookVerifyToken', 'autoSyncSheets', 'updatedAt'
+          ]))
+        );
+      allow delete: if isVerifiedUser() && isValidId(settingsId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+  }
+}

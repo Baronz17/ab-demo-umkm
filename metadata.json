@@ -1,0 +1,8 @@
+{
+  "name": "AB Demo UMKM",
+  "description": "Katalog Produk, Order WhatsApp, Rekap Kas & Bot Asisten WA AI terintegrasi Google Sheets",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
